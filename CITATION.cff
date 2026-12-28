@@ -1,0 +1,25 @@
+cff-version: 1.2.0
+message: "Please cite the paper title, author and version. A program that checks four of the examples in exact arithmetic accompanies the paper."
+title: "Late heat crossings on flat tori"
+type: software
+authors:
+  - name: "bigjokker"
+version: "1.0.0"
+date-released: 2026-12-27
+license:
+  - MIT
+  - CC-BY-4.0
+abstract: "The heat kernels at two displacements on the same flat torus are two functions of time. The paper counts how often they can agree at large times, with multiplicity, when the displacements may depend on how late one starts looking and the gaps between the times are arbitrary. Put h = d(d + 1)/2. Under a finite condition on the short frequencies, the sharp worst count in dimension d is h - 1 through dimension seven. From dimension eight on, h readings can fail arbitrarily late, and the worst count is at most h + 2d - min(d, 14). For d at least 20 it is at least h + 2d - 29. A program checks four of the examples in exact arithmetic. AI systems assisted with the research, writing, programming and internal review. There is no independent human referee report."
+keywords:
+  - "flat tori"
+  - "heat kernel"
+  - "inverse problems"
+  - "exponential sums"
+  - "lattices"
+preferred-citation:
+  type: unpublished
+  title: "Late heat crossings on flat tori"
+  authors:
+    - name: "bigjokker"
+  year: 2026
+  version: "1.0.0"

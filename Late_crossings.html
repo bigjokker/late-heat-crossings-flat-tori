@@ -1,0 +1,275 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>Late crossings · A guide to the proof</title>
+<style>
+:root{--ink:#152f45;--muted:#4a6573;--sea:#006d6c;--line:#ccdad9;--rust:#ac4825;--pale:#e4f3ed;--paper:#fffefa;--bg:#f4f5ef;--font:system-ui,-apple-system,"Segoe UI",sans-serif}
+*{box-sizing:border-box}
+body{margin:0;font:16px/1.52 var(--font);color:var(--ink);background:var(--bg)}
+main{max-width:1110px;margin:auto;padding:26px 34px 66px}
+header,footer,.between,.tabs,.window,.rhs,.dimtitle{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+header,footer,.between,.dimtitle{justify-content:space-between}
+header,footer{font-size:13px;color:var(--muted);border-top:2px solid var(--ink);padding:14px 0}
+header{border-top:0;border-bottom:1px solid var(--line);padding-top:0}
+.brand{display:flex;align-items:center;gap:9px}
+.eyebrow,.brand{font-size:11px;font-weight:750;letter-spacing:.14em;text-transform:uppercase;color:var(--sea)}
+.eyebrow{margin:0}
+h1,h2,h3{font-family:Georgia,"Times New Roman",serif;font-weight:500;line-height:1.11;letter-spacing:-.025em}
+h1{text-wrap:balance;font-size:clamp(38px,5.1vw,64px);margin:32px 0 13px;max-width:920px}
+h2{font-size:clamp(27px,3vw,36px);margin:8px 0 10px}
+h3{font-size:24px;margin:0 0 10px}
+p{margin:.6em 0}
+.lead{max-width:835px;color:var(--muted);font-size:18px;margin:0 0 28px}
+.it{font-family:Georgia,serif;font-style:italic}
+.panel{background:var(--paper);border:1px solid var(--line);border-radius:12px;margin:16px 0;padding:25px 28px;box-shadow:0 3px 0 #1a384006}
+.control,.tools,.lines{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.control,.tools{justify-content:space-between}
+.tabs{gap:6px;background:#e7ede9;border-radius:10px;padding:4px}
+button,select{font:600 14px/1.2 var(--font);cursor:pointer;color:var(--ink);background:var(--paper);border:1px solid #b9cbc8;border-radius:7px;min-height:40px;padding:9px 14px}
+button:focus-visible,select:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid #d28542;outline-offset:3px}
+button:hover,select:hover{background:#e1efea}
+button:disabled{opacity:.4;cursor:default}
+.tabs button{border:0;background:none}
+.tabs button[aria-pressed=true]{background:var(--ink);color:white;box-shadow:0 1px 3px #1234}
+.window{font-size:14px;font-weight:600}
+[hidden]{display:none!important}
+.small,figcaption,.note{font-size:14px;color:var(--muted)}
+.chart{position:relative;margin:10px 0 6px}
+.chart svg{display:block;width:100%;overflow:visible;cursor:crosshair;touch-action:pan-y}
+.key{display:flex;align-items:center;gap:8px;font-size:13px;font-weight:600}
+.sw{width:21px;height:0;display:inline-block;border-top:3px solid}
+.plus{color:var(--sea)}.minus{color:var(--rust)}
+.dash{border-top-style:dashed}
+.lines{gap:18px}
+.edge{border-bottom:1px solid var(--line);padding-bottom:15px;margin-bottom:13px}
+.nav{display:flex;align-items:center;gap:8px}
+.nav button{font-size:20px;min-width:42px;padding:5px 10px}
+.readout{font-variant-numeric:tabular-nums;font-size:15px;font-weight:700;min-width:10em;text-align:center}
+#when{font-variant-numeric:tabular-nums;font-size:20px}
+.steps{display:flex;gap:7px;align-items:center;flex-wrap:wrap}
+.steps button{font-size:13px;min-height:36px;padding:7px 12px}
+.two{display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,1fr);gap:32px;align-items:start}
+.formula{font:20px/1.42 Georgia,serif;color:var(--ink)}
+.formula sup{font-size:70%}
+.frame{border-radius:10px;background:#edf3ef;padding:17px 18px}
+.numeric,output,.big{font-variant-numeric:tabular-nums}
+.splitline{display:grid;grid-template-columns:1fr 1fr;align-items:stretch;gap:14px;margin:16px 0}
+.term{min-width:0;border-left:3px solid currentColor;padding-left:12px}
+.term b{font-size:17px}
+.term small{display:block;color:var(--muted);font-size:13px;overflow-wrap:anywhere}
+.bar{height:13px;border-radius:3px;background:#dae5e1;overflow:hidden;margin:5px 0}
+.bar>div{height:100%;background:currentColor}
+.fitted{font-variant-numeric:tabular-nums;min-width:48px;display:inline-block;text-align:right}
+input[type=range]{margin:6px 0;width:100%;height:28px;cursor:pointer;accent-color:var(--sea)}
+.call{font:24px/1.3 Georgia,serif;font-weight:600;margin:0}
+.divider{border-top:1px solid var(--line);padding-top:20px;margin-top:25px}
+.dimtitle{margin-bottom:10px}
+.dimtitle input[type=range]{max-width:300px}
+.dimtitle label{font-weight:650}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin:20px 0}
+.stat{border-top:3px solid var(--sea);padding:9px 0}
+.stat:nth-child(2){border-color:var(--ink)}
+.stat:nth-child(3){border-color:var(--rust)}
+.big{font:40px/1.25 Georgia,serif;display:block;color:var(--ink)}
+.stat span+span{font-size:14px;color:var(--muted)}
+details{border-top:1px solid var(--line);padding:15px 0}
+details:last-child{padding-bottom:0}
+summary{cursor:pointer;font-weight:650}
+details p{max-width:890px;color:var(--muted)}
+footer{margin-top:30px;border-top-width:1px}
+@media(max-width:760px){main{padding:20px 16px 40px}.panel{padding:20px 18px}.lead{font-size:16px}.two{grid-template-columns:1fr;gap:12px}.readout{min-width:0}header{font-size:12px}.tabs button{padding:8px 12px}.frame{padding:15px}.stats{gap:10px}.big{font-size:30px}.stat span+span{font-size:13px}.nav{width:100%;justify-content:space-between}.control{align-items:flex-start}#when{font-size:17px}.window{gap:6px}.lines{gap:8px 15px}}
+@media(max-width:450px){.panel{padding:17px 13px}.stat{padding-top:6px}.stats{grid-template-columns:1fr;gap:10px}.stat{display:flex;align-items:center;gap:15px}.big{min-width:70px}button,select{font-size:13px}select{padding:8px}.splitline{gap:8px}.term{padding-left:7px}.term small{font-size:12px}.key{font-size:12px}h1{font-size:36px}.tabs{gap:1px}.window{width:100%}.frame{padding:12px}.frame .between{gap:4px}.brand{letter-spacing:.07em}.lead{margin-bottom:18px}.steps button{padding:6px 8px}.chart{margin-left:-4px;margin-right:-4px}}
+@media print{body{background:white}main{padding:0}.panel{box-shadow:none;break-inside:avoid}button,.nav,input,select{display:none}h1{font-size:35px}details{break-inside:avoid}}
+</style>
+</head>
+<body>
+<main>
+<header><span class="brand"><svg width="33" height="19" viewBox="0 0 33 19" aria-hidden="true"><path stroke="#006d6c" d="M1 16 L13 5L22 5L32 15M2 4L12 13L21 13L32 3" fill="none" stroke-width="2"/><circle cx="8" cy="9.5" r="2.6" fill="#ac4825"/><circle cx="26.4" cy="9.5" r="2.6" fill="#ac4825"/></svg> Spectral geometry</span><span>bigjokker · Version 1.0.0</span></header>
+<h1>Why two heat profiles can cross again</h1>
+<p class="lead">Two displacements on a fixed flat torus produce two heat readings at each time. In their difference, a new frequency can take the lead and reverse the sign. The constructions below make this happen repeatedly, as late as desired.</p>
+<noscript><p>This guide uses local JavaScript. The complete proof is in the accompanying PDF.</p></noscript>
+<section class="panel">
+<div class="control edge">
+<div class="tabs" aria-label="Choose an example"><button id="r3" aria-pressed="true">3 dimensions</button><button id="r8" aria-pressed="false">8 dimensions</button></div>
+<div id="windowBox" class="window" hidden><label for="window">Show</label><select id="window"><option value="1">1–7 · Half-integer rows</option><option value="2">8 · First integral row</option><option value="3">9–36 · Integral rows</option></select></div>
+<div id="threeNote" class="small">Paper, pages 24–26</div>
+</div>
+<h2 id="story">Five changes of the leading sign</h2>
+<p class="note" id="caption"></p>
+<div class="between">
+<div class="lines"><span class="key plus"><span class="sw"></span>Positive term</span><span class="key minus"><span class="sw dash"></span>Negative term</span></div>
+<span class="small">Lower lines have larger terms.</span></div>
+<div id="graph" class="chart"></div>
+<div class="tools">
+<div class="nav"><button id="prev" title="Previous crossing" aria-label="Previous crossing">←</button><span id="cross" class="readout" aria-live="polite"></span><button id="next" title="Next crossing" aria-label="Next crossing">→</button></div>
+<div class="rhs"><span id="when"></span><span class="small">scaled time</span></div>
+</div>
+<p class="small" id="tip"></p>
+<div class="two divider">
+<div>
+<p class="eyebrow">At the selected intersection</p>
+<h3 id="pair" style="margin-top:9px"></h3>
+<p>Write the time as <span class="it">T u + s</span>. The common scale <span class="it">T</span> is large. For fixed offset <span class="it">s</span>, two terms survive after rescaling the difference.</p>
+<div class="splitline">
+<div id="term0" class="term"><b></b><small></small><small></small></div>
+<div id="term1" class="term"><b></b><small></small><small></small></div>
+</div>
+<p class="small" id="phase"></p>
+</div>
+<div class="frame" id="detail">
+<div class="between"><b>Two-term limit</b><output id="offset"></output></div>
+<div class="between small"><span id="name0"></span><span id="bar0"></span></div>
+<div class="bar" aria-hidden="true"><div id="fill0"></div></div>
+<div class="between small"><span id="name1"></span><span id="bar1"></span></div>
+<div class="bar" aria-hidden="true"><div id="fill1"></div></div>
+<label class="small" for="delta">Move through the cancellation point</label>
+<input id="delta" type="range" min="-4" max="4" value="0" step=".01">
+<div class="steps"><button id="before">Before</button><button id="center">At zero</button><button id="after">After</button></div>
+<div class="divider" style="margin-top:14px;padding-top:12px"><p id="signal" class="call"></p><span class="small">Signed sum divided by total magnitude</span></div>
+</div>
+</div>
+</section>
+<section class="panel">
+<p class="eyebrow">Dimension and number of readings</p>
+<h2 id="countTitle">How many late readings suffice?</h2>
+<div class="dimtitle">
+<label for="dim">Dimension <output id="d">3</output></label>
+<input id="dim" type="range" min="1" max="80" value="3" step="1">
+<div class="steps"><button data-d="3">3</button><button data-d="7">7</button><button data-d="8">8</button><button data-d="20">20</button><button data-d="50">50</button></div>
+</div>
+<div class="stats">
+<div class="stat"><span class="big" id="lower"></span><span>Crossings constructed</span></div>
+<div class="stat"><span class="big" id="upper"></span><span>Upper bound on crossings</span></div>
+<div class="stat"><span class="big" id="suffices"></span><span>Readings that suffice</span></div>
+</div>
+<p id="conclusion"></p>
+<p class="note">The threshold time depends on the torus. Every list after that time works at the stated sufficient count, even with large gaps. A time listed twice means the value and the first derivative.</p>
+</section>
+<section class="panel">
+<h2>Reading the argument</h2>
+<details open><summary>Why the lowest line matters</summary>
+<p>At time <span class="it">T u</span>, a row of the difference has leading term <span class="it">c</span> exp[−<span class="it">T</span>(<span class="it">b</span> + <span class="it">u λ</span>)]. The rate <span class="it">λ</span> is a squared frequency of the fixed torus. The intercept <span class="it">b</span> comes from the displacements, chosen together for all crossings. The graph subtracts a common affine function and rescales the vertical axis for visibility. Both operations preserve the order.</p>
+<p>The thick line follows the least value of <span class="it">b + u λ</span>. At a switch, two terms of opposite signs dominate. The late-time approximation and its derivative converge on every bounded interval of the offset <span class="it">s</span>. A simple zero of this two-term limit gives a genuine nearby zero, as proved on page 24.</p>
+</details>
+<details><summary>What the cancellation slider measures</summary>
+<p>Let <span class="it">a</span> and <span class="it">b</span> be the two absolute coefficients, and write the rates in decreasing order as <span class="it">λ₁</span> and <span class="it">λ₂</span>. The ratio of the second magnitude to the first is exp(<span class="it">z</span>), with <span class="it">z = (λ₁ − λ₂)s − log(a/b)</span>. Move the slider to change <span class="it">z</span>. At <span class="it">z = 0</span> the two terms cancel. The displayed signed sum uses the convention in equation (3) of the paper, which removes the common factor −4.</p>
+</details>
+<details><summary>What stays fixed</summary>
+<p>The torus stays fixed while <span class="it">T</span> increases. For each choice of <span class="it">T</span> the construction supplies one pair of displacements giving all the crossings together. Those displacements vary with <span class="it">T</span>. Any two fixed distinct profiles eventually have a fixed order.</p>
+<p>In the counting theorem, squared frequencies through a finite cutoff must be distinct up to the inevitable sign pair. See condition (2) on page 2. The constructions persist under small perturbations that separate these rates. The plots use the displayed examples before that perturbation. All plotted numbers are rounded.</p>
+</details>
+</section>
+<footer><span>Late heat crossings on flat tori</span><span>Offline guide · 27 December 2026</span></footer>
+</main>
+<script>
+"use strict";
+const charts=[{"left":0.0,"right":6.0,"data":[{"name":"Root 1–4","sign":1,"coef":1,"b":0.002,"d":2.0,"l":0.0,"r":4.52542372881356},{"name":"Root 1–3","sign":-1,"coef":1,"b":0.003,"d":1.999,"l":0.5084745762711864,"r":1.9830508474576272},{"name":"Root 1–2","sign":1,"coef":1,"b":0.004,"d":1.9985,"l":1.0169491525423728,"r":0.9661016949152542},{"name":"Root 2–4","sign":-1,"coef":1,"b":0.005,"d":1.9981666666666666,"l":1.5254237288135593,"r":0.4576271186440678},{"name":"Root 2–3","sign":1,"coef":1,"b":0.006,"d":1.9979166666666666,"l":2.0338983050847457,"r":0.2033898305084746},{"name":"Root 3–4","sign":-1,"coef":1,"b":0.008,"d":1.9975166666666666,"l":3.0508474576271185,"r":0.0}],"nodes":[{"u":1.0,"x":0.16666666666666666,"y":0.7542372881355932,"gap":0.001,"number":1},{"u":2.0,"x":0.3333333333333333,"y":1.0,"gap":0.0005,"number":2},{"u":3.0,"x":0.5,"y":0.9915254237288136,"gap":0.0003333333333333333,"number":3},{"u":4.0,"x":0.6666666666666666,"y":0.8135593220338984,"gap":0.00025,"number":4},{"u":5.0,"x":0.8333333333333334,"y":0.5084745762711864,"gap":0.0004,"number":5}]},{"left":1.000040755199271,"right":1.8888901530045137,"data":[{"name":"Half 8","sign":1,"coef":1,"b":1.0,"d":2.5000328741409734,"l":0.0,"r":6.77837085700991},{"name":"Half 7","sign":-1,"coef":1,"b":1.0000970666666666,"d":2.4999455173451928,"l":0.6943734997828074,"r":1.9180031525879122},{"name":"Half 6","sign":1,"coef":1,"b":1.0001328533333333,"d":2.4999162331959885,"l":1.159467524942933,"r":0.521011134410887},{"name":"Half 5","sign":-1,"coef":1,"b":1.0001456533333333,"d":2.499906634742971,"l":1.3884729457309326,"r":0.1396814118569774},{"name":"Half 4","sign":1,"coef":1,"b":1.0001505066666667,"d":2.499903272406733,"l":1.495126622668882,"r":0.03253480599190012},{"name":"Half 3","sign":-1,"coef":1,"b":1.000152,"d":2.4999023124074062,"l":1.5332776614275008,"r":0.009642536471672866},{"name":"Half 2","sign":1,"coef":1,"b":1.0001528,"d":2.4999018316374184,"l":1.556113449731985,"r":0.0019076881192792454},{"name":"Half 1","sign":-1,"coef":0.5,"b":1.0001532266666666,"d":2.499901591637589,"l":1.5694665885369001,"r":0.0}],"nodes":[{"u":1.111151866310382,"x":0.1250055536803737,"y":0.8473340020314329,"gap":8.735679578074225e-05,"number":1},{"u":1.2220490483528563,"x":0.24977042646568787,"y":1.0,"gap":2.9284149204078078e-05,"number":2},{"u":1.3335482265976868,"x":0.37521257506830324,"y":0.9199106585825897,"gap":9.598453017823694e-06,"number":3},{"u":1.4434408072345113,"x":0.4988472210591457,"y":0.7655167593757221,"gap":3.3623362378342593e-06,"number":4},{"u":1.5555566468239426,"x":0.6249831444970969,"y":0.5810313899663804,"gap":9.599993265319822e-07,"number":5},{"u":1.6639973783689825,"x":0.7469843876917294,"y":0.3951460105467602,"gap":4.807699882220633e-07,"number":6},{"u":1.7777790418934025,"x":0.8749944463196263,"y":0.19619203988290246,"gap":2.39999829344512e-07,"number":7}]},{"left":2.600284052747465,"right":3.4002840527474647,"data":[{"name":"Half 1","sign":-1,"coef":0.5,"b":1.0001532266666666,"d":2.499901591637589,"l":0.0,"r":2.0},{"name":"Root 1–8","sign":1,"coef":1,"b":2.5,"d":2.0,"l":2.0,"r":0.0}],"nodes":[{"u":3.000284052747465,"x":0.5,"y":1.0,"gap":0.49990159163758885,"number":8}]},{"left":99994.70760895191,"right":100214.61834766969,"data":[{"name":"Root 1–8","sign":1,"coef":1,"b":2.5,"d":2.0,"l":0.0,"r":3.7909755317867506},{"name":"Root 1–7","sign":-1,"coef":1,"b":2.5000970666666666,"d":1.9999999990294275,"l":0.04803181395750932,"r":3.1348265664542216},{"name":"Root 1–6","sign":1,"coef":1,"b":2.500132853333333,"d":1.9999999986716432,"l":0.08142510078779114,"r":2.9086360494904033},{"name":"Root 1–5","sign":-1,"coef":1,"b":2.5001456533333335,"d":1.9999999985436787,"l":0.0954207483963969,"r":2.829789543209818},{"name":"Root 1–4","sign":1,"coef":1,"b":2.5001505066666665,"d":1.9999999984951597,"l":0.10101008446653577,"r":2.800176850880878},{"name":"Root 1–3","sign":-1,"coef":1,"b":2.500152,"d":1.999999998480231,"l":0.10276114739790693,"r":2.7910965892222945},{"name":"Root 1–2","sign":1,"coef":1,"b":2.5001528,"d":1.9999999984722334,"l":0.10370526945306106,"r":2.7862382292724845},{"name":"Root 2–8","sign":-1,"coef":1,"b":2.5001532466666667,"d":1.999999998467768,"l":0.10423424131592002,"r":2.783527486055986},{"name":"Root 2–7","sign":1,"coef":1,"b":2.5002503133333334,"d":1.9999999974974931,"l":0.25041325976340884,"r":2.2257415728793637},{"name":"Root 2–6","sign":-1,"coef":1,"b":2.5002861,"d":1.9999999971398186,"l":0.3199915873699413,"r":2.0358156756939048},{"name":"Root 2–5","sign":1,"coef":1,"b":2.5002989,"d":1.9999999970118933,"l":0.3469297234827202,"r":1.9699401213459664},{"name":"Root 2–4","sign":-1,"coef":1,"b":2.500303753333333,"d":1.9999999969633893,"l":0.35742641977735806,"r":1.9452455816248218},{"name":"Root 2–3","sign":1,"coef":1,"b":2.5003052466666666,"d":1.9999999969484652,"l":0.36068743970088274,"r":1.937678597691714},{"name":"Root 3–8","sign":-1,"coef":1,"b":2.5003064933333334,"d":1.999999996936006,"l":0.3634210780721669,"r":1.9313728111980122},{"name":"Root 3–7","sign":1,"coef":1,"b":2.50040356,"d":1.9999999959660286,"l":0.6077473010096351,"r":1.4719499501772968},{"name":"Root 3–6","sign":-1,"coef":1,"b":2.5004393466666666,"d":1.9999999956084635,"l":0.7135106693924184,"r":1.3182886727701966},{"name":"Root 3–5","sign":1,"coef":1,"b":2.5004521466666665,"d":1.9999999954805776,"l":0.7533912940093704,"r":1.2653840703549053},{"name":"Root 3–4","sign":-1,"coef":1,"b":2.500457,"d":1.9999999954320884,"l":0.7687953505285072,"r":1.2456076832415561},{"name":"Root 4–8","sign":1,"coef":1,"b":2.50045974,"d":1.9999999954047136,"l":0.7775605102687406,"r":1.2345115072128285},{"name":"Root 4–7","sign":-1,"coef":1,"b":2.500556806666667,"d":1.9999999944350337,"l":1.1200339376961883,"r":0.8734516983480201},{"name":"Root 4–6","sign":1,"coef":1,"b":2.5005925933333333,"d":1.9999999940775783,"l":1.2619823468552223,"r":0.756055040719279},{"name":"Root 4–5","sign":-1,"coef":1,"b":2.500605393333333,"d":1.9999999939497317,"l":1.3148054599763475,"r":0.7161213902366348},{"name":"Root 5–8","sign":1,"coef":1,"b":2.500612986666667,"d":1.9999999938738908,"l":1.346652537905641,"r":0.6929435741004357},{"name":"Root 5–7","sign":-1,"coef":1,"b":2.5007100533333335,"d":1.9999999929045085,"l":1.7872731698230684,"r":0.430246817391534},{"name":"Root 5–6","sign":1,"coef":1,"b":2.50074584,"d":1.9999999925471628,"l":1.965406619758353,"r":0.3491147795411519},{"name":"Root 6–8","sign":-1,"coef":1,"b":2.500766233333333,"d":1.9999999923435379,"l":2.0706971609828684,"r":0.3066690118608333},{"name":"Root 6–7","sign":1,"coef":1,"b":2.5008633,"d":1.9999999913744528,"l":2.6094649973902753,"r":0.14233530730783836},{"name":"Root 7–8","sign":-1,"coef":1,"b":2.50091948,"d":1.9999999908136545,"l":2.9496943795004227,"r":0.07568782049402138},{"name":"Axis","sign":1,"coef":1,"b":2.5010727266666666,"d":1.9999999892842408,"l":3.983644193458304,"r":0.0}],"nodes":[{"u":100009.70760895191,"x":0.06820949303094505,"y":0.2585805191158915,"gap":9.70572447288889e-10,"number":9},{"u":100022.99728753635,"x":0.1286416422835422,"y":0.4451221603109065,"gap":3.5778438596266667e-10,"number":10},{"u":100027.85842542387,"x":0.150746692340958,"y":0.5076177998548518,"gap":1.2796435114666667e-10,"number":11},{"u":100029.62477367297,"x":0.15877880691344282,"y":0.5295805632982205,"gap":4.851895970133333e-11,"number":12},{"u":100030.2598204641,"x":0.16166655489164958,"y":0.5373750766707763,"gap":1.4928815900444443e-11,"number":13},{"u":100030.48929313655,"x":0.16271003586850777,"y":0.5401803035637337,"gap":7.9975616e-12,"number":14},{"u":100030.61403599034,"x":0.16327727898957603,"y":0.5417019519322303,"gap":4.465299658222222e-12,"number":15},{"u":100040.37229264242,"x":0.20765099492987607,"y":0.6605921492950907,"gap":9.702749444266666e-10,"number":16},{"u":100053.67012270275,"x":0.2681202113850121,"y":0.780038704630858,"gap":3.576747022151111e-10,"number":17},{"u":100058.53424253188,"x":0.29023882122411987,"y":0.8179903481930386,"gap":1.2792512e-10,"number":18},{"u":100060.30167433838,"x":0.298275863056652,"y":0.8310345506553001,"gap":4.850408455822222e-11,"number":19},{"u":100060.93711070041,"x":0.30116538253051955,"y":0.8356225850444384,"gap":1.4924238933333333e-11,"number":20},{"u":100061.21144548967,"x":0.3024128649902068,"y":0.8375898538531139,"gap":1.2459040308e-11,"number":21},{"u":100071.05578673155,"x":0.34717803334574004,"y":0.9077794771598425,"gap":9.699774415644444e-10,"number":22},{"u":100084.36177576988,"x":0.4076843511176824,"y":0.9600691972697354,"gap":3.5756501846755556e-10,"number":23},{"u":100089.22888028524,"x":0.42981653321916574,"y":0.9734542541714639,"gap":1.2788588885333334e-10,"number":24},{"u":100090.9973966465,"x":0.43785850684704025,"y":0.977571686576497,"gap":4.848920941511111e-11,"number":25},{"u":100091.7581183374,"x":0.44131773623864234,"y":0.9792210898120963,"gap":2.7374881324e-11,"number":26},{"u":100101.7581085327,"x":0.4867906870076855,"y":1.0,"gap":9.696799387022223e-10,"number":27},{"u":100115.0722640603,"x":0.5473341402525767,"y":0.9850710597210036,"gap":3.5745533472e-10,"number":28},{"u":100119.94235600994,"x":0.5694799071124403,"y":0.9738669115512781,"gap":1.2784665770666666e-10,"number":29},{"u":100121.98662606547,"x":0.5787758153861787,"y":0.9683015993540294,"gap":7.584081767866667e-11,"number":30},{"u":100132.4792753805,"x":0.6264890347415085,"y":0.9371110401694462,"gap":9.6938243584e-10,"number":31},{"u":100145.80160491793,"x":0.68706965765743,"y":0.8549015384258231,"gap":3.5734565097244446e-10,"number":32},{"u":100151.43631614868,"x":0.7126923774191455,"y":0.8134877455507904,"gap":2.036249711782222e-10,"number":33},{"u":100163.21930463087,"x":0.7662731554698013,"y":0.7189697448175734,"gap":9.690849329777778e-10,"number":34},{"u":100178.59639808658,"x":0.8361974053966882,"y":0.546457551766206,"gap":5.60798434196e-10,"number":35},{"u":100199.61834766969,"x":0.931790506969055,"y":0.27172235085145885,"gap":1.5294136763568888e-09,"number":36}]}];
+const $=id=>document.getElementById(id);
+const C=["#006d6c","#ac4825"];
+const sign=s=>s>0?"+":"−";
+const nameLine=v=>sign(v.sign)+" "+v.name;
+const fmt=(x,n=10)=>Number(x.toPrecision(n)).toString().replace(/e-/,"e−");
+const col=v=>C[v.sign>0?0:1];
+const titles=["Five changes of the leading sign","Seven switches among half-integer rows","A switch between two kinds of rows","The final 28 switches"];
+const captions=["The six lines come from the six roots in the example on page 25. Select any of the five intersections to examine the two leading terms.","Eight groups come from the 70 balanced sign patterns on page 27. Only the least rate in each group needs to be drawn. These are the first seven crossings.","After the seventh switch the last half-integer row gives way to the first root. This view isolates those two rows. The subsequent root switches are on a much later time scale.","There are 28 roots and one axial row. Their rates differ only slightly, so their switches occur near scaled time 100,000. The envelope is enlarged vertically."];
+let view=0,idx=0,coords=[];
+function plot(){
+ const g=$("graph"), c=charts[view], n=c.nodes, width=Math.max(240,Math.round(g.getBoundingClientRect().width));
+ const small=width<540, a=small?16:35,b=width-a, up=37,down=small?205:246, height=down+49;
+ const pt=(x,y)=>[a+(b-a)*x,down-(down-up)*y*.88];
+ let s='<svg viewBox="0 0 '+width+' '+height+'" role="img" aria-label="Lower envelope. The highlighted intersection is number '+n[idx].number+'."><defs><clipPath id="clip"><rect y="8" width="'+width+'" height="'+(down+8)+'"/></clipPath></defs>';
+ const ln=(x,y,z,w,color,th,dash="",opacity=1)=>'<line x1="'+x+'" y1="'+y+'" x2="'+z+'" y2="'+w+'" stroke="'+color+'" stroke-width="'+th+'" stroke-dasharray="'+dash+'" opacity="'+opacity+'" stroke-linecap="round"/>';
+ const label=(x,y,v,anc="middle",fill="#4a6573")=>'<text x="'+x+'" y="'+y+'" fill="'+fill+'" font-family="system-ui, sans-serif" font-size="12" text-anchor="'+anc+'">'+v+'</text>';
+ const steps=small?2:6;
+ for(let i=0;i<=steps;i++){let x=a+(b-a)*i/steps;
+   s+=ln(x,up-7,x,down,"#dde4e3",1);
+   s+=label(x,down+21,fmt(c.left+(c.right-c.left)*i/steps,view===3?7:3),i===0?"start":i===steps?"end":"middle");
+ }
+ s+=ln(a,down,b,down,"#9eb4b4",1)+label(width/2,height-3,"Scaled time u");
+ s+='<g clip-path="url(#clip)">';
+ const pts=[[a,down],...n.map(o=>pt(o.x,o.y)),[b,down]];
+ coords=pts.slice(1,-1);
+ s+='<path d="M'+pts.map(p=>p.join(" ")).join(" L")+' Z" fill="#eaf2ed" opacity=".85"/>';
+ c.data.forEach((v,i)=>{
+   const on=i===idx||i===idx+1;
+   const l=pt(0,v.l), r=pt(1,v.r);
+   s+=ln(...l,...r,on?col(v):"#a8b8b8",on?1.6:1,"",on?.62:.44);
+ });
+ c.data.forEach((v,i)=>s+=ln(...pts[i],...pts[i+1],col(v),(i===idx||i===idx+1)?4.25:3,v.sign<0?"7 4":""));
+ let [x,y]=coords[idx];
+ s+=ln(x,Math.max(y-20,10),x,down,"#152f45",1.1,"2 4");
+ coords.forEach(([px,py],i)=>s+='<circle cx="'+px+'" cy="'+py+'" r="'+(i===idx?5.8:3.2)+'" fill="'+(i===idx?"#152f45":"#fffefa")+'" stroke="#152f45" stroke-width="1.4"/>');
+ s+='</g>';
+ let xx=Math.max(40,Math.min(width-40,x)),yy=Math.max(14,y-27);
+ s+='<rect x="'+(xx-23)+'" y="'+(yy-14)+'" width="46" height="22" rx="5" fill="#152f45"/>'+label(xx,yy+1,"#"+n[idx].number,"middle","#ffffff")+"</svg>";
+ g.innerHTML=s;
+}
+function adjust(){
+ const z=+$("delta").value, c=charts[view],p=c.data[idx],q=c.data[idx+1],f=1/(1+Math.exp(z));
+ $("offset").textContent="z = "+(z===0?"0":z.toFixed(2).replace("-","−"));
+ [p,q].forEach((v,i)=>{
+    const pct=100*(i===0?f:1-f);
+    $("fill"+i).style.width=pct+"%";$("fill"+i).style.color=col(v);
+    $("bar"+i).textContent=sign(v.sign)+" "+pct.toFixed(1)+"%";
+ });
+ let net=p.sign*(2*f-1);
+ $("signal").className="call "+(net>0?"plus":net<0?"minus":"");
+ $("signal").textContent=net===0?"0 · Equal readings":sign(net)+" "+Math.abs(net).toFixed(4);
+}
+function select(v=0,i=0){
+ view=v;idx=i;
+ const c=charts[v],o=c.nodes[i],p=c.data[i],q=c.data[i+1],n=v===0?5:36;
+ $("r3").setAttribute("aria-pressed",v===0);$("r8").setAttribute("aria-pressed",v!==0);
+ $("windowBox").hidden=!v;$("threeNote").hidden=!!v;
+ $("window").value=String(v||1);
+ $("story").textContent=titles[v];$("caption").textContent=captions[v];
+ $("cross").textContent="Crossing "+o.number+" of "+n;
+ $("when").textContent="u ≈ "+fmt(o.u,11);
+ $("tip").textContent= v===3?"Select a marker or use the arrows. Some of the 28 crossings are very close.":"Select a crossing on the graph or use the arrows.";
+ $("prev").disabled=o.number===1;$("next").disabled=o.number===n;
+ $("pair").textContent=p.name+" meets "+q.name;
+ [p,q].forEach((r,k)=>{
+   let box=$("term"+k);box.className="term "+(r.sign>0?"plus":"minus");
+   box.children[0].textContent=nameLine(r);
+   box.children[1].textContent="b = "+fmt(r.b,12);
+   box.children[2].textContent="λ ≈ "+fmt(r.d,14);
+   $("name"+k).textContent=r.name;
+ });
+ $("phase").textContent="Rate gap ≈ "+fmt(o.gap,6)+". The limiting cancellation occurs at s "+(p.coef===q.coef?"= 0.":"≈ "+fmt(Math.log(p.coef/q.coef)/o.gap,6)+".");
+ $("delta").value="0";
+ plot();adjust();
+}
+function step(inc){
+ let c=charts[view],i=idx+inc;
+ if(i<0&&view>1)select(view-1,charts[view-1].nodes.length-1);
+ else if(i===c.nodes.length&&view>0&&view<3)select(view+1,0);
+ else if(i>=0&&i<c.nodes.length)select(view,i);
+}
+function dimension(d){
+ $("dim").value=d;$("d").textContent=d;
+ const h=d*(d+1)/2, low=d<=7?h-1:d<20?h:h+2*d-29, high=d<=7?h-1:h+2*d-Math.min(d,14);
+ $("lower").textContent=low;$("upper").textContent=high;$("suffices").textContent=high+1;
+ $("conclusion").textContent=d<=7?"The count is sharp in dimension "+d+". The number of readings is d(d + 1)/2.":"The exact worst count is open. By Theorem 1 of the paper it lies between "+low+" and "+high+".";
+}
+$("r3").onclick=()=>{select(0);dimension(3)};
+$("r8").onclick=()=>{select(1);dimension(8)};
+$("window").onchange=()=>select(+$("window").value);
+$("delta").oninput=adjust;
+$("prev").onclick=()=>step(-1);$("next").onclick=()=>step(1);
+$("before").onclick=()=>{$("delta").value="-2";adjust()};
+$("center").onclick=()=>{$("delta").value="0";adjust()};
+$("after").onclick=()=>{$("delta").value="2";adjust()};
+$("dim").oninput=()=>dimension(+$("dim").value);
+document.querySelectorAll("[data-d]").forEach(b=>b.onclick=()=>dimension(+b.dataset.d));
+$("graph").onclick=e=>{
+ let x=e.clientX-$("graph").getBoundingClientRect().left;
+ select(view,coords.reduce((j,p,i)=>Math.abs(p[0]-x)<Math.abs(coords[j][0]-x)?i:j,0));
+};
+window.addEventListener("resize",plot);
+select(0,2);dimension(3);
+</script>
+</body>
+</html>

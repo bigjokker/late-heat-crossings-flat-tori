@@ -1,0 +1,1233 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[hmargin=1.25in,top=1.04in,bottom=1.01in,headheight=16pt,headsep=15pt,footskip=28pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,array,graphicx,xcolor}
+\definecolor{ink}{RGB}{20,47,69}
+\definecolor{accent}{RGB}{6,104,109}
+\definecolor{rust}{RGB}{167,64,35}
+\definecolor{rulegray}{RGB}{188,207,212}
+\usepackage[colorlinks=true,linkcolor=accent,urlcolor=accent,citecolor=accent]{hyperref}
+\hypersetup{pdftitle={Late heat crossings on flat tori},
+ pdfauthor={bigjokker},pdfsubject={Sharp counts through dimension seven and bounds in higher dimensions},
+ pdfkeywords={flat tori, heat kernel, inverse problems, exponential sums, lattices},
+ pdflang={en-US},pdfdisplaydoctitle=true}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\T}{\mathbb T}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\per}{\operatorname{per}}
+\newcommand{\V}{\operatorname{VdM}}
+\newcommand{\ang}{\operatorname{ang}}
+\newcommand{\file}[1]{\texttt{\detokenize{#1}}}
+\newtheorem{thm}{Theorem}
+\newtheorem{lemma}[thm]{Lemma}
+\newtheorem{prop}[thm]{Proposition}
+\newtheorem{cor}[thm]{Corollary}
+\makeatletter
+\def\ps@paper{\def\@oddfoot{\hbox to\textwidth{\small\sffamily\color{ink}%
+ Version 1.0.0\hfill\thepage}}\let\@evenfoot\@oddfoot
+\def\@oddhead{\vbox{\hbox to\textwidth{\small\sffamily\color{ink}%
+ bigjokker\hfill Late heat crossings on flat tori}\vskip4pt\color{rulegray}\hrule height .45pt}}\let\@evenhead\@oddhead}
+\renewcommand\section{\@startsection{section}{1}{\z@}{-1.55ex plus -.5ex minus -.1ex}{1ex plus .2ex}{\normalfont\Large\bfseries\color{ink}}}
+\renewcommand\subsection{\@startsection{subsection}{2}{\z@}{-1.35ex plus -.5ex minus -.1ex}{1ex plus .2ex}{\normalfont\Large\bfseries\color{ink}}}
+\makeatother
+\pagestyle{paper}
+\setlength{\emergencystretch}{1.5em}
+\setlength{\parindent}{1.1em}
+\linespread{1.29}
+\setlength{\parskip}{.25em}
+\raggedbottom
+\clubpenalty=10000
+\widowpenalty=10000
+\newcommand{\pg}{\clearpage}
+\newcommand{\parttitle}[1]{\par\smallskip\noindent{\color{accent}\bfseries #1.}\enspace}
+\newcommand{\band}[1]{\noindent{\color{accent}\small\bfseries #1}\par\nobreak}
+\newcommand{\readrow}[2]{#1\dotfill\pageref{#2}\par}
+\newcommand{\lam}{\lambda}
+\newcommand{\coss}[2]{C^{#1}_{#2}}
+\newcommand{\vv}{\boldsymbol}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\cost}[1]{\ell_{#1}}
+\newcommand{\subt}[1]{\medskip\noindent{\bfseries\color{accent} #1}\par\nobreak}
+\newcommand{\steps}[2]{\par\noindent{\makebox[18pt][l]{\color{accent}\bfseries #1}}\begin{minipage}[t]{\dimexpr\textwidth-18pt}#2\end{minipage}\par\smallskip}
+\newcommand{\lt}[1]{\text{\small\sffamily #1}}
+\newcommand{\F}{\mathbb F}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\cE}{\mathcal E}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\cS}{\mathcal S}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\spanR}{\operatorname{span}_{\R}}
+\newcommand{\wt}{\operatorname{wt}}
+\newcommand{\headband}[1]{\noindent{\small\sffamily\color{accent}#1}\par\nobreak}
+\newcommand{\sfrac}[2]{{\textstyle\frac{#1}{#2}}}
+\newcommand{\1}{\mathbf 1}
+\newcommand{\iu}{\underline u}
+\newcommand{\lp}{\langle}
+\newcommand{\rp}{\rangle}
+\newcommand{\half}{\tfrac12}
+\newcommand{\meet}{\mathfrak m}
+
+\begin{document}
+\thispagestyle{empty}
+\noindent{\color{accent}\bfseries SPECTRAL GEOMETRY\hfill PREPRINT}\par
+\vskip6pt
+{\color{ink}\hrule height 1.3pt}
+\vspace{18pt}
+\noindent{\fontsize{25}{29}\selectfont\bfseries\color{ink} Late heat crossings\\[3pt]on flat tori\par}
+\vspace{10pt}
+\noindent{\large bigjokker}\hfill{\small 27 December 2026\quad$\cdot$\quad Version 1.0.0}\par
+\vspace{15pt}
+
+\noindent\textbf{Abstract.}
+How often can the heat kernels at two displacements on the same flat torus agree at large times? The torus stays fixed. The displacements can depend on how far out we start looking. We count multiplicities and allow arbitrary gaps.
+
+Put $h=d(d+1)/2$. Under a finite condition on the short frequencies, the sharp worst count in dimension $d$ is $h-1$ through dimension seven. From dimension eight on, $h$ readings can fail arbitrarily late, and the worst count is at most $h+2d-\min(d,14)$. For $d\ge20$ it is at least $h+2d-29$.
+
+The proof of the upper bounds extracts two orders of vanishing from the Fourier coefficients. One height on the lattice controls all the observation times, even when some gaps diverge. Binary sums of short vectors bound the number of frequencies that can contribute. For the lower bounds we construct alternating terms on a lower envelope of affine functions.
+\bigskip
+
+\noindent\begin{minipage}[t]{.30\linewidth}
+\color{ink}\rule{\linewidth}{1.4pt}\par
+\textbf{Through dimension 7}\par
+\small\color{ink}The exact count.
+\end{minipage}\hfill
+\begin{minipage}[t]{.32\linewidth}
+\color{rust}\rule{\linewidth}{1.4pt}\par
+\textbf{Dimension 8}\par
+\small\color{ink}The first extra crossing.
+\end{minipage}\hfill
+\begin{minipage}[t]{.32\linewidth}
+\color{accent}\rule{\linewidth}{1.4pt}\par
+\textbf{Dimension 20 and above}\par
+\small\color{ink}A gap of at most 15.
+\end{minipage}\par\bigskip\medskip
+\band{READING GUIDE}
+\noindent\begin{minipage}{\textwidth}
+\readrow{What is uniform in the count}{results}
+\readrow{From late zeros to a finite set of frequencies}{active}
+\readrow{Two orders and one height on the lattice}{orders}
+\readrow{A missing lattice class and its binary representations}{short}
+\readrow{Exchanging four axes in rank seven}{seven}
+\readrow{Constructing simple crossings}{lines}
+\readrow{The eight-dimensional example}{firstexcess}
+\readrow{Two groups of ten coordinates in higher dimensions}{high}
+\end{minipage}
+\vfill
+\noindent{\footnotesize\color{ink}All arguments in the paper are by hand. The accompanying program checks the listed rows, signs and intersections of the examples in dimensions 8, 20, 21 and 30 in exact arithmetic.\par}
+\pg
+\section{The maximum on a late ray}\label{results}
+
+Let $M$ be the rank-$d$ frequency lattice of a known flat torus. Write $Q[v]$ for the squared frequency of $v$, including the diffusion constant. A displacement $\theta$ is a character $M\to\R/(2\pi\Z)$. In units normalized by volume its heat kernel is
+\[
+ H_\theta(t)=1+2\sum_{v\in(M\setminus\{0\})/\pm}
+                        e^{-Q[v]t}\cos\theta(v),\qquad t>0.
+ \tag{1}
+\]
+We call $H_\theta$ the \emph{profile} of $\theta$. A \emph{row} is a sign pair $\{\pm v\}$, usually denoted by $v$. Its \emph{rate} is $Q[v]$. Take an integral basis $b_1,\ldots,b_d$ of $M$ and let $D$ be the largest rate among the basis vectors and $b_i+b_j$ for $i<j$. We assume that for some such basis
+\[
+ \text{distinct rows of rate at most $D$ have distinct rates.}       \tag{2}
+\]
+This tests only finitely many lattice points. For a fixed basis it holds off a locally finite union of proper hyperplanes in the positive definite cone. It does not require independence over $\Q$ of the Gram entries.
+
+A \emph{meeting} of two profiles is a zero of $H_\theta-H_{\theta'}$. Meetings are counted with multiplicity, and a simple one is also called a \emph{crossing}. For a fixed metric and a time $T$, take the supremum of the number of meetings in $[T,\infty)$ over all pairs with different profiles. It does not increase with $T$. Let $m(Q)$ be its limit as $T\to\infty$. The proof shows that the supremum is finite for large $T$. It is then an integer that is attained and eventually constant. Let $\meet_d$ be the supremum of $m(Q)$ over metrics satisfying (2), and set $h_d=d(d+1)/2$.
+
+\begin{thm}\label{main}
+With $h=h_d$, the following bounds hold.
+\[
+ \begin{array}{rll}
+  1\le d\le7 & \meet_d=h-1,\\[2pt]
+  d\ge8 & h\le \meet_d\le h+2d-\min(d,14),\\[2pt]
+  d\ge20 & h+2d-29\le \meet_d\le h+2d-14 .
+ \end{array}
+\]
+Each lower bound is realized by simple zeros on a nonempty open set of metrics. For each fixed metric in that set and each $T$, a single pair of displacements supplies all the indicated zeros beyond $T$.
+\end{thm}
+
+Here and throughout, attaining a lower bound means attaining at least that number. The last two lines leave open the exact worst count.
+\pg
+\subsection{What a reading determines}
+
+A list of $m$ readings consists of times, with a time occurring $k$ times meaning the value and the first $k-1$ time derivatives there. A list works if for \emph{every} pair of displacements, matching readings imply equality up to overall sign. Sign is unavoidable since $H_\theta=H_{-\theta}$.
+
+Under (2) the complete profile determines this sign orbit, as we show on page~\pageref{active}. Thus $\meet_d+1$ is the smallest number that works for \emph{every} sufficiently late list on \emph{each} torus satisfying (2). The threshold time may depend on the torus. There is no bound on the duration of the list. The first seven answers are
+
+\begin{center}
+\begin{tabular}{@{}lrrrrrrr@{}}
+\toprule
+Dimension & 1 & 2 & 3 & 4 & 5 & 6 & 7\\
+\midrule
+Maximum late meetings & 0 & 2 & 5 & 9 & 14 & 20 & 27\\
+Readings that suffice & 1 & 3 & 6 & 10 & 15 & 21 & 28\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\par\smallskip\noindent{\color{accent}\bfseries Why vary the displacements?}\enspace
+For two fixed different profiles the coefficient at the first differing rate controls the sign eventually. There is then a last meeting, if any. A uniform statement must also handle pairs for which that coefficient is very small. In our examples it can be exponentially small in the desired starting time.
+
+\parttitle{Where the quadratic count comes from}
+After passing to a subsequence, the frequencies that matter have two ordered labels, one from each sine in a difference of cosines. If real linear forms detect the labels, products of two such forms distinguish all contributing rows. The space of quadratic forms has dimension $h_d$.
+
+\parttitle{Why an exception is possible}
+A limiting phase can vanish modulo $\pi$ on a full-rank proper sublattice. Its zero and nonzero residues need not be distinguishable by real linear forms. The main work of the upper bound is to show that through rank seven, whenever this happens, the loss of frequencies elsewhere covers the additional rows.
+
+\parttitle{Plan of the upper bounds}
+Section~\ref{active} replaces the meetings by a finite set of \emph{active} rows, at least one more than the meetings (Lemma~\ref{groupcount}). Section~\ref{orders} sorts the active rows on each side into \emph{levels}, by how fast their sine factors vanish. If real linear forms distinguish these levels on both sides, products of two forms show that a subset of rank $r$ contains at most $h_r$ active rows (Lemma~\ref{tensor}). Otherwise the active rows whose sine tends to zero on one side lie in a proper sublattice of full rank in their span, generated by vectors that are short for one height function. Sections~\ref{binary} to~\ref{seven} bound their number through rank seven by counting classes modulo two. Section~\ref{subspaces} combines the bounds on two subspaces when $d\ge8$.
+
+The constructions start on page~\pageref{lines} and can be read right after formula (3).
+\pg
+\headband{PART I\quad THE UPPER BOUND}
+\section{Extracting the active rows}\label{active}
+
+Choose real linear lifts of $\theta,\theta'$ to the real span of $M$, and let $p,q$ be half their sum and half their difference. Conversely any such $p,q$ give displacements $p+q,p-q$. Up to the factor $-4$ the difference in (1) is
+\[
+ F(t)=\sum_{v\ne0\,/\,\pm} a(v)e^{-Q[v]t},\qquad
+                   a(v)=\sin p(v)\sin q(v).                         \tag{3}
+\]
+Use $\cS$ for the rows of rate at most $D$. Put $P=\max_i|\sin p(b_i)|$ and define $R$ similarly for $q$. With $|v|_1$ the coordinate norm,
+\[
+ \max_{v\in\cS}|a(v)|\ge PR/4,\qquad
+              |a(v)|\le |v|_1^2 PR .                               \tag{4}
+\]
+The second estimate follows by sine addition. For the first, let $i$ attain $P$ and $j$ attain $R$. We are done if they coincide or if either cross factor is at least half its own maximum. Otherwise
+\[
+ |\sin p(b_i+b_j)|\ge|\sin p(b_i)|-|\sin p(b_j)|\ge P/2
+\]
+by applying sine addition to a difference. The $q$-factor is at least $R/2$.
+
+The displacements are equal up to sign exactly when $PR=0$. If $PR>0$, then (4) and (2) give a nonzero coefficient at a simple rate. The first such rate dominates eventually, proving the assertion about complete profiles.
+
+At time $T$ put $N(T)=\max_{v\in\cS}|a(v)|e^{-TQ[v]}$. For $PR>0$ this is at least $PR\,e^{-TD}/4$. Hence for bounded $s$, in $F(T+s)/N(T)$ the sum over rates above $D$ tends to zero with any fixed number of $s$-derivatives, uniformly over the displacements. Indeed after $k$ derivatives the absolute bound for each of those rows is
+\[
+                4|v|_1^2 Q[v]^k e^{-(Q[v]-D)T+|s|Q[v]}.
+\]
+For large $T$ a summable Gaussian times a polynomial dominates the series, and each term tends to zero.
+\pg
+\subsection{Observation times can separate into groups}
+
+Fix a positive integer $m$. Suppose we have a sequence of pairs with $PR>0$, each giving $m$ zeros counted with multiplicity and the smallest of these times tending to infinity. We suppress the sequence index. After taking a subsequence, each consecutive gap stays bounded or tends to infinity. The latter gaps split the times into consecutive groups of bounded diameter. Write $t_j$ for the first time in group $j$.
+
+Normalize at each $t_j$ as above. After another subsequence, all the numbers
+\[
+                 a(v)e^{-Q[v]t_j}/N(t_j),\qquad v\in\cS ,
+\]
+have limits. Let $E_j$ be the set of rows with nonzero limits, and $E=\bigcup_j E_j$. We call the rows in $E$ \emph{active}. Each $E_j$ is nonempty. A given active row may occur in more than one group.
+
+\begin{lemma}\label{groupcount}
+The number of specified zeros satisfies $m\le |E|-1$.
+\end{lemma}
+
+\begin{proof}
+In each group the normalized function on bounded offsets converges with all fixed derivatives to a sum of $|E_j|$ exponentials of distinct rates and nonzero coefficients. Such a sum has at most $|E_j|-1$ zeros counted with multiplicity. This is the classical bound for real exponential sums: exponentials with distinct rates form an extended complete Tchebycheff system \cite{karlin}. For a proof, divide by a single exponential, differentiate and apply Rolle's theorem inductively. The bound passes to the specified zeros by taking limits of their offsets. When $k$ coalesce, repeated Rolle gives a zero of order at least $k$ in the limit.
+
+If $j<k$, every rate in $E_j$ is at least every rate in $E_k$. Otherwise the ratio of the absolute term at a smaller rate present in group $j$ to one at a larger rate present in group $k$ would grow without bound from a value bounded below. This contradicts normalization at $t_k$. Thus each new group repeats at most one row from earlier ones, at a common boundary rate. Summing $|E_j|-1$ gives the result.
+\end{proof}
+
+It remains to count $E$. For this purpose the only time dependence we shall keep is a list of inequalities, together with the knowledge that each active row attains near equality in at least one of them.
+\pg
+\section{Two orders of vanishing}\label{orders}
+
+Choose representatives of $p$ and $q$ whose values on the basis converge, reducing them modulo $2\pi$ and passing to a subsequence if necessary. On each side arrange that every sine on $\cS$ is either always zero or never zero, and that ratios of all nonzero absolute sines have limits in $[0,\infty]$. This uses only finitely many further subsequences.
+
+For the first side write $\phi$ for the limiting linear phase divided by $\pi$ and reduced modulo one. We assign a level $A$ as follows.
+\begin{itemize}
+\item Level zero consists of $\phi(v)\ne0$. We say these rows carry first charge.
+\item Among the other rows with nonzero sine, put two in the same level if the ratio has a positive finite limit. Order these levels by decreasing size of the absolute sine. For each choose the number $-\log|\sin p(v)|$ of one representative as the value of $A$.
+\item Assign $A=\infty$ to the always zero sines, including the zero vector.
+\end{itemize}
+The positive finite values tend to infinity, as do the differences between successive finite values. Smaller values will be called earlier.
+
+\subsection{Real linear tests}
+
+Every positive finite level admits a real linear form vanishing on the later rows, including the infinite level, and nonzero on all rows at that level. In fact the phase deviation from its limit is linear. On $\ker\phi$ its magnitude is asymptotic to the absolute sine wherever the sine is nonzero, and is zero eventually on the always zero rows of $\cS$. A row at the given level cannot be a linear combination of later rows. In the annihilator of their span, avoid the finite union of proper hyperplanes corresponding to the level in question.
+
+Fix one such test for each level. Extend $A$ to $M$ by using first the charge and then, on its kernel, the first nonzero test, with infinity if all vanish. This agrees with the prescribed values on $\cS$. The analogous notation on the other side is $\psi,B$. The tests are fixed, although the numerical values of the levels still depend on the sequence index.
+\pg
+\subsection{A single height for all groups}\label{height}
+
+The sets $\{A\ge a\}$ are subgroups. Thus $A(x+y)\ge\min(A(x),A(y))$, with equality for unequal values by subtraction. Multiplication by an integer never makes a level earlier. The same facts hold for $B$.
+
+Set $C_j=-\log N(t_j)$. For $v\in\cS$ the sine estimates give
+\[
+                 t_j Q[v]+A(v)+B(v)\ge C_j-O(1),                 \tag{5}
+\]
+with equality up to bounded error for $v\in E_j$. This has two useful consequences.
+\begin{enumerate}
+\item No two active rows have the same ordered pair of levels. The cheaper would beat the other by a diverging gap at the latter's group.
+\item If $x\in E$ and a nonzero $y$ satisfies $A(y)\le A(x)$ and $B(y)\le B(x)$, then $Q[y]\ge Q[x]$, strictly unless $y=\pm x$. Outside $\cS$ this follows from the cutoff alone. In particular active rows are primitive.
+\end{enumerate}
+
+Suppose first charge occurs, that is, $\phi(b_i)\ne0$ for some basis vector. For one sufficiently late sequence member and a sufficiently large fixed $K$, define
+\[
+ H(v)=\max_j\frac{(C_j-B(v)-K)_+}{t_j},
+ \qquad (x)_+=\max(0,x).                                           \tag{6}
+\]
+At $B=\infty$ set $H=0$. Then $H(0)=0$, $H(-v)=H(v)$ and $H(x+y)\le\max(H(x),H(y))$. Call $v$ \emph{short} if $Q[v]<H(v)$.
+
+Every short vector is in $\ker\phi$. On $\cS$ this follows from (5). Off $\cS$, note that $P$ stays bounded below because $\phi$ is nonzero on some basis vector. By (4),
+\[
+                  C_j\le D t_j+\min_i B(b_i)+O(1).
+\]
+Since $B(v)\ge\min_i B(b_i)$, this gives $H(v)\le D$ for $K$ large. Conversely every active row with $A>0$ is short, by (5) in its own group and divergence of its first level. One height thus works simultaneously, regardless of the gaps between groups.
+\pg
+\subsection{When products of linear forms suffice}
+
+We work also with subsets of $E$. All comparisons are still made in the original lattice. The height and the tests restrict to the lattice cut out by the real span of a subset. In a space of dimension $r$ at most $r$ distinct positive levels on either side occur among the active rows there. Indeed, evaluate the corresponding tests on one witness per level. The resulting matrix is triangular with nonzero diagonal.
+
+On a subset call the first side \emph{separated} if none of its first-charge rows lies in the real span of the rows with $A>0$. Then one real linear form vanishes on that span and is nonzero on all the charged rows, by the same hyperplane avoidance as before. Include it before the other tests. If no charged row occurs, no extra test is needed.
+
+\begin{lemma}\label{tensor}
+A subset of rank $r$ on which both sides are separated has at most $h_r$ rows.
+\end{lemma}
+\begin{proof}
+For a row with level indices $(i,j)$ take the product of the corresponding tests from the two sides. The product is nonzero there and vanishes on any row whose first or second level is later. Order by the sum of the two indices. Since pairs of levels are distinct, evaluation again gives a triangular matrix with nonzero diagonal. These polynomials are independent in the $h_r$-dimensional space of quadratic forms.
+\end{proof}
+
+If separation fails, interchange the sides so that it fails on the first. Let $n$ be the rank of the positive first-level rows in the subset. In their span take the lattice $L$ of all integral points of $M$ there. At least one charged row lies in $L$. Thus the subgroup $U$ generated by all the short vectors in $L$ has full rank $n$ but is proper, by (6).
+
+At most $r+1$ rows of the subset remain outside the positive first levels, one per opposite level including zero. Our task is to bound the positive part in $U$. We first prove two restrictions on active rows modulo two.
+\pg
+\section{Binary restrictions}\label{binary}
+
+Distinct active rows have distinct nonzero images in $M/2M$. To see this, suppose $x,y$ are distinct and congruent modulo $2M$. Both
+\[
+                      (x+y)/2,\quad (x-y)/2
+\]
+are strictly cheaper than the more expensive original, by the triangle inequality and distinct rates. On a side where the original levels differ, both half-sums are at least as early as the earlier one, by doubling. At equal levels at least one works, since their sum is $x$. At least one side has unequal levels, so a common choice works on both sides, contradicting (5). Nonzero images follow from primitivity.
+
+\begin{lemma}\label{quad}
+If four distinct active rows sum to zero modulo $2M$, the earliest of their four levels on either side is attained at least twice.
+\end{lemma}
+\begin{proof}
+Suppose $x_1,\ldots,x_4$ have a unique earliest first level. All their signed half-sums are in $M$ and have first level at least as early, by doubling. None is zero. Up to overall sign divide them into two groups of four by parity of minus signs. In either group the coefficient matrix is orthogonal, since two different sign patterns there disagree in two positions up to overall sign. Thus each group preserves the sum of the four squared norms.
+
+We claim one group can be matched to the originals with second levels no later, in sorted order. Fix a cutoff on the second side, calling levels at or before it early and the others late. If just one original is early, all half-sums are early by doubling. Two late half-sums in a group imply by addition and subtraction that the originals can be paired with equal early or late status in each pair. Three late half-sums force two different such matchings, hence identical status for all originals. Thus if two or three originals are early, at least as many half-sums in \emph{either} group are early. At the first cutoff making all originals early, one group has no late half-sum. Otherwise two late half-sums from opposite groups add or subtract to give an original. This proves the claim for all cutoffs at once.
+\pg
+For this matching (5) gives a rate at least the corresponding original rate in each position. Equality of the sums of squared norms forces equality everywhere. Hence each selected half-sum is its matched original up to sign, by (2). But all selected half-sums have first level no later than the unique earliest original, an impossibility.
+\end{proof}
+
+\begin{cor}\label{flat}
+The active images contain no affine three-space over $\F_2$. Both this assertion and Lemma~\ref{quad} hold also in $U/2U$ for any sublattice $U$ containing the rows in question.
+\end{cor}
+\begin{proof}
+On a full affine three-space remove the earliest first level. Its complement is closed under summing triples by Lemma~\ref{quad}, hence is empty or an affine subspace, by translating a member to zero. It has size at most four. The removed class has all its second levels distinct. It therefore contains no four points summing to zero, again by Lemma~\ref{quad}. It has size at most four since five points give ten pair differences but there are only seven nonzero directions. Thus exactly four were removed and the remaining four form an affine plane. The removed four are then the parallel plane, a contradiction. Finally congruence modulo $2U$ implies congruence modulo $2M$, so all required restrictions pass to $U$.
+\end{proof}
+
+\subsection{Counting by binary distance}
+
+We return to the lattice $L$ of rank $n$ and its proper full-rank subgroup $U$ generated by the short vectors for (6). Write $S$ for the set of nonzero images of all short vectors in $U/2U$ and $X\subseteq S$ for the positive first-level rows under consideration, identified with their images. Their number is unchanged by reduction modulo two. Crucially, the restrictions on four points and affine three-spaces apply to $X$. They need not apply to all of $S$.
+
+For $c\in U/2U$ its \emph{length} is the least number of members of $S$ summing to $c$. We will produce a class with length at least four. At length exactly four the height inequality will exclude an entire affine four-space from $S$.
+\pg
+\section{A missing lattice class}\label{short}
+
+We first record a binary counting observation. If $c$ has length $l$, the summands of a shortest representation are independent. Use them as coordinates on their span $V$. In $V$ the only members of $S$ are the $l$ unit vectors. In every other coset of $V$ the members of $S$ have mutual Hamming distances at most two. Otherwise a word of weight more than two could be supplied by two summands, shortening the representation.
+
+For $l\ge4$, a set of diameter at most two in $l$ bits has size at most $l+1$. Translate a member to zero. There remain only singletons and pairs. The pairs are pairwise intersecting and contain every singleton coordinate present. Either the pairs form a star or, if they have no common vertex, they form a triangle. This also shows that any such set of size at least five is contained in a ball of radius one. In particular,
+\[
+                        |S|\le (l+1)2^{n-l}-1.                     \tag{7}
+\]
+
+\subsection{Even index}
+
+If $[L:U]$ is even, take $y\notin U$ with $2y\in U$ and use $c=2y\bmod 2U$. Lift a shortest representation to short vectors $v_1,\ldots,v_l$. Choose signs, absorbed into the $v_i$, minimizing the squared norm of
+\[
+                             u=\half\sum_i v_i .
+\]
+Every sign choice lies in $y+U$, hence $Q[u]\ge H(u)$.
+
+If $Q[v_i]<Q[u]$, changing one sign gives
+$2\lp u,v_i\rp\le Q[v_i]<Q[u]$, using the inner product of $Q$. Otherwise $H(v_i)>Q[v_i]\ge Q[u]\ge H(u)$. Subtraction now gives $H(u-v_i)=H(v_i)$ and $u-v_i$ is outside $U$, so $Q[u-v_i]>Q[v_i]$. This again gives $2\lp u,v_i\rp<Q[u]$. Summing yields $4Q[u]<lQ[u]$, proving $l\ge5$.
+\pg
+\subsection{Odd index}
+
+Now $U/2U=L/2L$ under inclusion, since multiplication by two on $L/U$ is bijective. The class of a vector of $L$ in this group is its \emph{parity}. Choose $f$ minimizing $Q$ on $L\setminus U$. Write $h_*=Q[f]$ and $c=f\bmod 2L$. We have $H(f)\le h_*$. The letter $h_*$ here denotes a squared norm.
+
+\begin{lemma}\label{bonus}
+If the parity of $y\in L\setminus U$ has length $s\le2$, then
+\[
+                   Q[y]\ge\max(h_*,H(y))+(3-s)h_* .                 \tag{8}
+\]
+The inequality is strict for $s>0$. The length of $c$ is at least four.
+\end{lemma}
+\begin{proof}
+Take short representatives $v_i$ of the $s$ summands. With independent uniform signs, set
+\[
+ w=\half\left(y+\sum_i\pm v_i\right),\qquad
+                4\,\mathbb E Q[w]=Q[y]+\sum_i Q[v_i].               \tag{9}
+\]
+Each $w$ is integral and outside $U$, hence has $Q[w]\ge\max(h_*,H(w))$.
+
+For $t>h_*$ call a vector high if its height is at least $t$. Suppose $r$ of the $v_i$ are high. In the $r$-cube obtained by fixing the other signs, adjacent vertices cannot both be low, since their difference is high. If $y$ is high, opposite vertices cannot both be low either, by their sum. Thus
+\[
+                    4\Pr(w\text{ high})\ge r+\1_{H(y)\ge t}.
+\]
+For $r=0$ use $2w$ directly. For $r=1$ at least half are high. For $r=2$ at least half are high, and at least three quarters when $y$ is high. Integrating above $h_*$ gives
+\[
+ Q[y]+\sum_i Q[v_i]\ge
+          4h_*+(H(y)-h_*)_++\sum_i(H(v_i)-h_*)_+ .
+\]
+Subtract the short norms to obtain (8).
+\pg
+For $y=f$ the argument also works with three summands. At $r=3$ opposite vertices have the same status, since their sum is low. At most one antipodal pair can be low since two would have adjacent low vertices. Thus again $4\Pr(w\text{ high})\ge r$. The strict inequality at $s=3$ gives $Q[f]>h_*$, impossible. The smaller lengths were already excluded by (8).
+\end{proof}
+
+\subsection{The two halves of a four-dimensional cube}\label{halfcube}
+
+Suppose $c=e_1+e_2+e_3+e_4$ with $e_i\in S$. Take short lifts $v_i$ and use (9) with $y=f$. The sixteen parities form one full coset of $V=\langle e_i\rangle$. Even and odd numbers of minus signs give the two halves, each a translate of the subspace of even words in $V$. Put $S_0=S\cup\{0\}$. Call a vertex \emph{light} if its parity lies in $S_0+S_0$.
+
+\begin{lemma}\label{empty}
+The coset of sixteen parities is disjoint from $S_0$. At least one half contains at most one light vertex.
+\end{lemma}
+\begin{proof}
+Every vertex has $Q[w]\ge\max(h_*,H(w))$. By (8) add $h_*$ to that lower bound at a light vertex, or $2h_*$ if the parity is in $S_0$.
+
+Suppose both halves have two or more light vertices, or that some parity belongs to $S_0$. In the second case that vertex and its four neighbors are light. In either case we have at least four contributions of $h_*$. At thresholds $t>h_*$ with $r\le3$ the previous fraction bound still holds, since $f\pm v_j$ is low for a low $v_j$. If any $H(v_i)\le h_*$, or if all vertices have height at least $\min_i H(v_i)$, the fraction bound holds at every threshold, including $r=4$ when it occurs. Integration with the four contributions would give
+\[
+ h_*+\sum_i Q[v_i]\ge 5h_*+\sum_i(H(v_i)-h_*)_+
+                         >h_*+\sum_i Q[v_i].
+\]
+\pg
+We may therefore choose signs so that, writing $w$ for the resulting vertex and $w'=f-w$ for its opposite,
+\[
+          H(w),H(w')<\min_i H(v_i),\qquad h_*<\min_i H(v_i).
+\]
+Here $H(w')$ satisfies the same bound by subtraction. Absorb the signs in the $v_i$. The eight vertices in the opposite sign parity to $w$ are
+\[
+                           w-v_i,\quad w'+v_i,\qquad 1\le i\le4.
+\]
+Both vertices indexed by $i$ have height exactly $H(v_i)$. Since $\sum v_i=2w-f$, expansion gives
+\[
+ \sum_i\big(Q[w-v_i]-Q[v_i]\big)=2\lp w,f\rp .
+\]
+The other four give $2\lp w',f\rp$. Thus the sum of $Q-H$ on the eight vertices is $2h_*+2\sum_i(Q[v_i]-H(v_i))<2h_*$.
+
+Two light vertices among the eight already contradict this. If any vertex of the sixteen has parity in $S_0$, either it is one of the eight and alone contributes $2h_*$ or its four neighbors among the eight are light. This handles both hypotheses of the contradiction.
+\end{proof}
+
+\subsection{The count through rank six}
+
+For $n\le3$ the required length is impossible. At $n=4$ a four-dimensional coset cannot miss zero. At length four in higher rank, the missing coset improves (7) to
+\[
+                  |S|\le4+5(2^{n-4}-2).
+\]
+At length at least five, (7) gives $|S|\le6\cdot 2^{n-5}-1$. Thus the number of active positive rows in the nonseparated case is at most five at rank five and fourteen at rank six.
+
+For rank seven we need at most twenty such rows. At length six or seven (7) is enough. The next page treats length five, after which we devote the remaining argument to length four.
+\pg
+\subsection{Length five in rank seven}\label{lenfive}
+
+Suppose $|X|\ge21$. Use five axes in $S$ realizing a shortest representation of $c$, in $U/2U$ for either parity of the index. The span of the axes has exactly five nonzero short images. The three other cosets have at least sixteen short images in total, and each has diameter at most two. Their sizes are thus at most six each and, in decreasing order, dominate either $(6,6,4)$ or $(6,5,5)$.
+
+Choose the centers of the first two balls of radius one as representatives $p,q$ of the corresponding cosets. The first ball is full. The second lacks at most one point. In the five coordinates the sum of the two sets contains every word of weight at most two. For weight two, at least one of the two singleton choices occurs in the second set. For weight one use its center if present, or a singleton with the center of the first. Weight zero is immediate.
+
+Represent the third coset by $p+q$. Any word there of weight at least two could be raised to weight at least four by adding a word of weight at most two. The result would be a sum of three short images, and the one remaining axis if needed would complete $c$, a contradiction.
+
+Put $T=\langle p,q\rangle$. We have proved that
+\[
+                X\subseteq\big(T+\{0,e_1,\ldots,e_5\}\big)
+                                      \setminus\{0\}.
+\]
+This set has 23 positions. At most two are missing. At least two of the five translates $T+e_i$ therefore lie entirely in $X$. Their union is a full affine three-space, contrary to Corollary~\ref{flat}.
+
+\parttitle{What remains}
+Hence at rank seven the only possible obstruction to the desired bound has odd index and $c$ of length four. Each four-term representation leaves an empty translate by Lemma~\ref{empty}. The next argument changes the representation, using this requirement each time.
+\pg
+\section{Exchanging four axes in rank seven}\label{seven}
+
+Assume $|X|\ge21$ and take \emph{any} four short images $e_i$ summing to $c$. Write the binary space as $V\oplus P$, where $V$ is the four-space of these axes and $P$ has dimension three. Put
+\[
+                     B_p=\{u\in V:p+u\in S\},\quad p\in P .
+\]
+We use the word \emph{slice} for $B_p$. In a slice, weight refers to the chosen four coordinates, and the parity of a word now means the parity of its weight. By minimality of the representation,
+\begin{itemize}
+\item $B_0$ consists of the four unit vectors, and every other slice has diameter at most two.
+\item $B_p+B_q+B_{p+q}$ omits the all-ones word $c$, for distinct nonzero $p,q$.
+\end{itemize}
+By Lemma~\ref{empty}, applied to chosen short lifts of the four axes, a nonzero $d_0\in P$ names the empty slice of the sixteen sign choices. Pair the six remaining indices by $p'=p+d_0$. Their six sizes sum to at least $21-4=17$.
+
+A slice is \emph{pure} if all its elements have the same parity, and \emph{mixed} otherwise. Call it \emph{large} if it has at least three members.
+
+\begin{lemma}\label{pairrule}
+If two paired slices have at least two members each and together at least five, both are pure.
+\end{lemma}
+\begin{proof}
+Otherwise $B_p+B_{p'}$ has at least two words of each parity. If just one slice is mixed, use two opposite-parity words there and two words in its mate. If both are mixed, use two equal-parity words in the slice of size at least three and an opposite-parity pair in the other. Adding $d_0$ to the resulting words places them in $S_0+S_0$ within the empty slice of the sign cube. We have produced two light words in each of its halves, contrary to Lemma~\ref{empty}.
+\end{proof}
+
+We will use the pair rule both in these coordinates and after exchanging two axes. It concerns all short images $S$, including any that are absent from $X$.
+\pg
+\subsection{Small sets of diameter two}
+
+For distinct $i,j$ let $\sigma_{ij}(u)=u_i+u_j$ in $\F_2$. A test \emph{splits} a slice when it takes both values on it. A slice offers an exchange at $ij$ if two of its elements differ by $e_i+e_j$. The six tests come in three partitions $ij\mid kl$.
+
+\begin{center}
+\begin{tabular}{@{}p{.42\linewidth}p{.47\linewidth}@{}}
+\toprule
+Slice & Consequence\\
+\midrule
+Pure, at least three words & All tests split it. It offers at least one exchange in each partition.\\[3pt]
+Mixed, at least three words & At most one of the six tests fails to split it.\\[3pt]
+Pure pair & Exactly the two tests of one partition fail to split it.\\[3pt]
+Any pair & At least three tests split it.\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+For a pure triple the three pairwise differences are the three pairs on three coordinates. A mixed triple gives two singletons and their sum. This proves the first two assertions. The others follow by testing the difference of the pair.
+
+A pure four-set consists either of the four neighbors of one center, or of a translate of the plane of even words on three coordinates. Indeed after translating one member to zero, the other three are intersecting pairs. A star gives the neighbors and a triangle gives the plane. A pure set has at most four members. The four neighbors offer all six exchanges. Any enlargement at diameter two lies inside their radius-one ball.
+
+The plane is already maximal at diameter two. A word with the same fourth bit and opposite parity on the three coordinates is at distance three from one plane point. With the fourth bit changed, distance at most two from all four would require distance at most one on the original three coordinates from all four, which is impossible.
+
+These observations also recover the size-five case. In four coordinates any set of diameter two with five members is a full radius-one ball.
+\pg
+\subsection{The exchange test}\label{exchange}
+
+If $p\ne0,d_0$ and $B_p$ contains $u,u+e_i+e_j$, replace $e_i,e_j$ by
+\[
+                           p+u,\qquad p+u+e_i+e_j .
+\]
+These are again four short axes after retaining the other two. They still sum to $c$ and are automatically independent. Their span is
+\[
+                  V'=\ker(\sigma_{ij}|_V)+\langle p+u\rangle .
+\]
+The old slices at $q,q+p$ together cover some positions of two possible cosets of $V'$. The occupied cosets over this pair are exactly the values in
+\[
+                 \sigma_{ij}(B_q)\ \cup\
+                          \big(\sigma_{ij}(B_{q+p})+\sigma_{ij}(u)\big).
+                                                                     \tag{10}
+\]
+Indeed after translating by $q$, remove $p+u$ from points in the second slice and reduce in $V$ modulo the kernel of the test.
+
+One of the eight new slices must be empty. The old pair $0,p$ always gives both values because $B_0$ splits. Thus \emph{one of the other three pairs must fail to give both values}. This is impossible if each of those three pairs has a split slice.
+
+\parttitle{An additional freedom}
+When $B_p$ is a pure plane of four, each of its three offered exchanges can be made with either value of $\sigma_{ij}(u)$. For a supported pair of bits $ij$, translating the two chosen words by $e_i+e_k$ with $k$ the third supported bit gives the other two, flipping the test. If just one pair in (10) might fail and both its slices are nonempty, this freedom makes that pair give both values too.
+
+\parttitle{Two different pairings}
+The indices are paired by $p'=p+d_0$ on page~\pageref{seven}; we call $p'$ the \emph{mate} of $p$. In (10) the pairs are $q,q+p$, where $p$ is the exchanging index. There $d_0$ is paired with $d_0+p=p'$. Since $B_{d_0}$ is empty, this pair gives both values exactly when $B_{p'}$ splits.
+\pg
+\subsection{Two large slices cannot be mates}
+
+Suppose $B_p,B_{p'}$ are both large. They are pure by Lemma~\ref{pairrule}, with at most eight members between them. At least one other pair has a large slice since $8+4+4<17$.
+
+\parttitle{All three pairs have a large slice}
+Name one large slice from each other pair $B_q,B_r$. One of $p,p'$ equals $q+r$. Exchange from the \emph{other} member of $p,p'$. Thus $q,r$ belong to different pairs in (10). The mate of the exchanging index splits every test. Of three offered tests, one per partition, at least one splits both $B_q$ and $B_r$, since each fails at most one. This leaves no empty slice.
+
+\parttitle{One pair has no large slice}
+Write $q,q'$ for the second pair with $B_q$ large and $r,r'$ for the pair with both sizes at most two. The preceding exchange also works if $B_{q'}$ is large, taking $B_q$ and $B_{q'}$ to split the two remaining pairs for an exchange from $p$. Thus $|B_{q'}|\le2$. In fact, if it equals two, the pair rule makes it pure. Choose from $p$ a supported partition splitting $B_{q'}$ and the offered test in it splitting $B_q$. Such a choice exists since the pair excludes one partition and the large slice fails at most one test. Again (10) has both values everywhere.
+
+So $|B_{q'}|\le1$. The total sizes for the three pairs are bounded above by $8,6,4$ respectively. They must add to at least 17, so each is at most one below its bound. In particular $B_r,B_{r'}$ are both nonempty and one has size two.
+
+If $B_{q'}$ is nonempty, a size-four slice at $p$ or $p'$ cannot be a pure plane. For example, exchange from such a plane at $p$ using a test splitting $B_q$. Only the pair at $q',p+q'$ could fail in (10). Both slices are nonempty, so the extra choice for a plane forces both values there too.
+\pg
+Hence when $B_{q'}$ is nonempty, each size-four slice among $B_p,B_{p'}$ consists of four neighbors. At least one has size four, say $B_p$. If $|B_{p+q'}|=2$, use the six available tests at $p$ to split $B_{p+q'}$ and $B_q$ at once. This contradicts (10), so $|B_{p+q'}|=1$. If both $B_p,B_{p'}$ have size four this forces $|B_r|=|B_{r'}|=1$. If only one has size four the total is at most $7+6+3=16$. Neither is possible.
+
+Finally suppose $B_{q'}$ is empty. The count forces totals $8+5+4=17$. Center the full ball $B_q$ at zero by changing the representative for $q$, and with it those of $q'$, $p+q$ and $p'+q$. If either $B_p$ or $B_{p'}$ is four neighbors, exchange there to split the two-point slice paired with $q'$ in (10). The full ball at $q$ splits all tests, so again there would be no empty slice.
+
+Thus both $B_p,B_{p'}$ are pure planes. Each of
+\[
+             B_p\cup B_{p+q},\qquad B_{p'}\cup B_{p'+q}
+\]
+has diameter at most two. Indeed a difference of weight at least three across either union could be completed to $c$ with a member of $B_q$, contrary to minimal length. By maximality of each plane both two-point slices are pure. Choose at $p$ a supported test splitting $B_{p+q'}$. Since $B_q$ always splits, this last case contradicts (10) too.
+
+\subsection{The three large slices}
+
+Each pair now has total at most six, by the pair rule and the diameter bound. Each total is five or six and at least two are six. Every pair has a unique large member. Moreover there are at most $4+3\cdot6=22$ members of $S$, so at most one can be missing from $X$. Name the three large indices $p,q,r$.
+\pg
+At most one small mate has size two. Otherwise two pairs have a large pure slice and a pure two-point mate. Exchange from one such large slice, choosing an offered partition splitting both two-point mates. The other large pure slice splits too and (10) cannot fail. In particular one large slice is a full ball, since at least two pair totals equal six.
+
+\parttitle{The indices must satisfy $p+q=r$}
+The only alternative is $p+q+r=d_0$. Suppose first a small mate at $p'$ has size two. Then $B_p$ is pure and one of the other large slices, say $B_q$, is a full ball. For an exchange from $p$, indices $q,r$ are paired with $r',q'$ respectively in (10). Choose a supported test splitting $B_{p'}$ and $B_r$. The former excludes one partition and the latter at most one test. The full ball splits too. This contradicts (10).
+
+If all small mates have size at most one, center two full balls $B_p,B_q$ at zero. Since $p+q=r'$, any member of $B_{r'}$ has weight at most one. Otherwise adding a word of weight at most two, supplied by the two balls, could give $c$. Choose $i,j$ avoiding the support of that singleton if present and splitting $B_r$. At least three tests avoid the support and at most one fails to split $B_r$.
+
+Exchange $e_i,e_j$ for $p+e_i,p+e_j$. The new slice represented by $q$ has exactly three members. From $B_q$ these are the center and the two neighbors on unchanged axes. The old mate in (10) at $r'$ contributes nothing to that slice, since its possible singleton has test value zero while $u=e_i$ has value one.
+
+This new slice is mixed, since it contains the center and an unchanged neighbor. It is outside the new zero slice and is occupied. But the entire argument applies to the new four axes, so the mixed three-set has a mate bringing their total to at least five, impossible by Lemma~\ref{pairrule}. Thus $p+q=r$.
+\pg
+\subsection{The last configuration}
+
+Center a full ball $B_q$ at zero. Then $B_p\cup B_r$ has diameter at most two, as in the preceding plane argument, since $p+r=q$.
+
+If there are two full balls, take $B_p$ full and center it at zero too. Then $B_r$ lies in the same ball. It contains at least three neighbors. Indeed it has size at least three, and in the size-three case its mate has size two, making $B_r$ pure.
+
+If there is just one full ball, the other two large slices both have size four. To see this, one more pair total must be six, hence four plus two with a pure four-set. The remaining small mate has size at most one. Its large partner therefore has size four. If the pure four-set is a plane, maximality makes $B_p=B_r$ that plane. Here the counts are $6+6+5=17$, so $X=S$. The two translates of the plane give an affine three-space in $X$, which is impossible.
+
+Otherwise the pure four-set consists of all four neighbors of a center. Take the center to be zero by changing the representative of $p$ and hence of $r=p+q$. The only diameter-two extensions of those four neighbors lie in their ball. Thus again $B_p,B_q,B_r$ contain at least three common neighbors.
+
+Let $T=\langle p,q\rangle$. For every common neighbor $e_i$ we have $T+e_i\subseteq S$, using $B_0$ for the fourth member. At most one point of $S$ is missing from $X$, so two such parallel planes are contained in $X$. Their union contradicts Corollary~\ref{flat}. This completes the rank-seven argument.
+
+\begin{prop}\label{local}
+Any subset of active rows of rank $r\le7$ has at most $h_r$ members.
+\end{prop}
+\begin{proof}
+Use Lemma~\ref{tensor} if both sides are separated. Otherwise the rank $n$ of the positive part on a nonseparated side is at least five. Its size is at most $5,14,20$ at $n=5,6,7$ respectively. Adding $r+1$ for the charge class gives at most $h_r$ in every case.
+\end{proof}
+\pg
+\section{Two subspaces in higher rank}\label{subspaces}
+
+For $d\ge8$ choose $a,b\le7$ with $a+b=\min(d,14)$. On each side take the real tests for the occupied positive levels in order and extend that list at the end to a basis of the dual space. Call the first $d-a$ tests on the first side early and let $U_1$ be their common kernel. Likewise the first $d-b$ tests on the second side give $U_2$. We count the active rows in three parts.
+
+\steps{1}{Rows at a positive first level after the early tests lie in $U_1$ and contribute at most $h_a$ by Proposition~\ref{local}. Those at a later positive second level lie in $U_2$ and contribute at most $h_b$. A row in both sets is counted twice, which does no harm.}
+
+\steps{2}{Among the remainder there are at most $d-a$ rows with an early positive first level and second charge, at most $d-b$ with first charge and early positive second level, and at most one with both charges. This uses uniqueness of the ordered level pair.}
+
+\steps{3}{For rows with two early positive levels, take products of the corresponding tests. They are independent by the triangular evaluation used in Lemma~\ref{tensor}. The two spaces of tests have dimensions $d-a,d-b$. Their intersection has dimension at least $k=(d-a-b)_+$. Thus their products span a space of dimension at most
+\[
+                        (d-a)(d-b)-\binom{k}{2}.
+\]
+Extend a common basis of the intersection separately on each side. For every two different basis members of the intersection the products in the two orders coincide.}
+
+\smallskip\noindent By Lemma~\ref{groupcount} the number of meetings is at most one less than the number of active rows. Since $a+b\le d$, we have $k=d-a-b$ and the result simplifies to
+\[
+  m(Q)\le h_a+h_b+2d-a-b+(d-a)(d-b)-\binom{k}{2}
+                = h_d+2d-a-b .
+\]
+With $a+b=\min(d,14)$ this is the upper bound of Theorem~\ref{main} for $d\ge8$. For $d\le7$ apply Proposition~\ref{local} directly. These bounds rule out sequences with any larger fixed number of zeros. This also proves eventual finiteness and stabilization of the integer maximum on late rays, and completes the proof of the upper bounds.
+\pg
+\headband{PART II\quad THE CONSTRUCTIONS}
+\section{Alternating terms and simple crossings}\label{lines}
+
+We now construct the examples that give the lower bounds, starting again from (3). The torus and its rates stay fixed while we vary two phases $p_T,q_T$. For a row $v$, suppose
+\[
+      \sin p_T(v)\sin q_T(v)= e^{-Tb_v}\big(c_v+o(1)\big),\qquad
+                         b_v\ge0,\quad c_v\ne0 .
+\]
+Our phases are finite exponential sums added to constants, so this holds for each fixed row unless its product is identically zero. Omit such zero terms. At times $Tu$, $u>0$, compare the lines
+\[
+                               b_v+uQ[v].                          \tag{11}
+\]
+
+\begin{lemma}\label{envelope}
+Suppose a finite list of rows has increasing intercepts and decreasing rates, with successive intersections at strictly increasing positive $u$. Assume that at each of these intersections every unlisted row is strictly above the common value. If the signs of the $c_v$ alternate along the list, then for all sufficiently large $T$ there is a simple zero near each intersection, at time $Tu+O(1)$.
+\end{lemma}
+\begin{proof}
+At each intersection just the two adjacent lines minimize. For the listed lines this follows by summing successive differences on either side. Let $m_*$ be the minimum. At $t=Tu+s$, multiply (3) by $e^{Tm_*}$. The limit on bounded $s$-intervals, up to overall sign, has the form
+\[
+                C e^{-\lambda s}-C' e^{-\lambda' s},
+                       \qquad C,C'>0,\quad \lambda\ne\lambda' .
+\]
+Convergence holds also for the first derivative. Indeed cut off where $uQ[v]/2>m_*+1$ and use the absolute bound one on the sine factors and Gaussian summability. Only finitely many terms remain. The limiting function has a simple real zero, so the original function has a simple zero on a fixed interval about it. The time intervals for distinct intersections are eventually disjoint.
+\end{proof}
+\pg
+\subsection{An example in dimension three}
+
+The figure shows the lower envelope for six rows. Each change of the minimizing row reverses the leading sign. The height in the plot is a rescaling of (11) with the same affine function added to every line.
+\begin{center}
+\setlength{\unitlength}{1pt}
+\begin{picture}(422,129)
+\color{rulegray}\linethickness{.56pt}
+\qbezier(26.000,17.000)(212.000,17.000)(398.000,17.000)
+\put(26.000,5.632){\makebox(0,0){\footnotesize\color{ink} $0$}}
+\qbezier(26.000,17.000)(26.000,68.940)(26.000,120.880)
+\put(88.000,5.632){\makebox(0,0){\footnotesize\color{ink} $1$}}
+\qbezier(88.000,17.000)(88.000,68.940)(88.000,120.880)
+\put(150.000,5.632){\makebox(0,0){\footnotesize\color{ink} $2$}}
+\qbezier(150.000,17.000)(150.000,68.940)(150.000,120.880)
+\put(212.000,5.632){\makebox(0,0){\footnotesize\color{ink} $3$}}
+\qbezier(212.000,17.000)(212.000,68.940)(212.000,120.880)
+\put(274.000,5.632){\makebox(0,0){\footnotesize\color{ink} $4$}}
+\qbezier(274.000,17.000)(274.000,68.940)(274.000,120.880)
+\put(336.000,5.632){\makebox(0,0){\footnotesize\color{ink} $5$}}
+\qbezier(336.000,17.000)(336.000,68.940)(336.000,120.880)
+\put(398.000,5.632){\makebox(0,0){\footnotesize\color{ink} $6$}}
+\qbezier(398.000,17.000)(398.000,68.940)(398.000,120.880)
+\qbezier(26.000,56.200)(107.840,88.540)(189.680,120.880)
+\qbezier(26.000,75.800)(212.000,90.500)(398.000,105.200)
+\qbezier(26.000,95.400)(212.000,80.700)(398.000,66.000)
+\qbezier(26.000,115.000)(212.000,80.700)(398.000,46.400)
+\qbezier(78.080,120.880)(238.040,78.740)(398.000,36.600)
+\qbezier(161.730,120.880)(279.865,74.820)(398.000,28.760)
+\linethickness{1.45pt}
+\color{accent}\qbezier(26.000,56.200)(57.000,68.450)(88.000,80.700)
+\color{rust}\qbezier(88.000,80.700)(119.000,83.150)(150.000,85.600)
+\color{accent}\qbezier(150.000,85.600)(181.000,83.150)(212.000,80.700)
+\color{rust}\qbezier(212.000,80.700)(243.000,74.983)(274.000,69.267)
+\color{accent}\qbezier(274.000,69.267)(305.000,61.100)(336.000,52.933)
+\color{rust}\qbezier(336.000,52.933)(367.000,40.847)(398.000,28.760)
+\put(88.000,80.700){\color{ink}\makebox(0,0){$\bullet$}}
+\put(150.000,85.600){\color{ink}\makebox(0,0){$\bullet$}}
+\put(212.000,80.700){\color{ink}\makebox(0,0){$\bullet$}}
+\put(274.000,69.267){\color{ink}\makebox(0,0){$\bullet$}}
+\put(336.000,52.933){\color{ink}\makebox(0,0){$\bullet$}}
+\put(57.000,57.278){\makebox(0,0){\color{accent}$+$}}
+\put(119.000,71.978){\makebox(0,0){\color{rust}$-$}}
+\put(181.000,71.978){\makebox(0,0){\color{accent}$+$}}
+\put(243.000,63.811){\makebox(0,0){\color{rust}$-$}}
+\put(305.000,49.928){\makebox(0,0){\color{accent}$+$}}
+\put(367.000,29.675){\makebox(0,0){\color{rust}$-$}}
+\put(414,7){\makebox(0,0){$u$}}
+\end{picture}
+\end{center}
+
+\noindent{\small\color{ink}\textbf{Five changes of sign.} The plotted lines have intercepts $2,3,4,5,6,8$ and meet successively at $u=1,2,3,4,5$. The first slope is $5/4$. In the time $t$ itself the five zeros lie at $T+O(1),\ldots,5T+O(1)$.\par}
+
+\subsection{All interval roots}
+
+In dimension $d$ set $N=d+1$. On the hyperplane $\sum x_i=0$ take the lattice of integral vectors, with basis $b_i=e_i-e_{i+1}$. Its $h_d$ shortest Euclidean rows are the roots
+\[
+                 v_{ij}=e_i-e_{j+1}=\sum_{k=i}^j b_k,
+                            \qquad 1\le i\le j\le d .
+\]
+They have squared length two, all other nonzero vectors at least four. This is the root lattice $A_d$ \cite{splag}. Their rates can be chosen independently near two. Indeed on the hyperplane the quadratic form
+\[
+                         Q[x]=-\sum_{k<l}D_{kl}x_kx_l                \tag{12}
+\]
+has rate $D_{kl}$ on $e_k-e_l$, and gives the squared Euclidean norm at all $D_{kl}=2$. Small perturbations preserve positivity and the gap to other rows.
+\pg
+Set
+\[
+        a_i=\eps(1+d(i-1)),\quad b'_j=\eps(1+d-j),\qquad
+        p_T(b_i)=s_i e^{-T a_i},\quad q_T(b_j)=r_j e^{-T b'_j},
+\]
+with $\eps>0$ small. On $v_{ij}$ the leading coefficient is $s_i r_j$ with intercept $a_i+b'_j$. Order the roots by increasing $i$, then decreasing $j$. The intercepts $H_1,\ldots,H_h$ increase strictly in this order. Use $r_j=(-1)^j$ and choose each sign $s_i$ to continue alternation from the preceding row of the array.
+
+Given any $0<u_1<\cdots<u_{h-1}$ prescribe the rates in this order by
+\[
+           \lambda_1=2,\qquad \lambda_{l+1}=
+                   \lambda_l-(H_{l+1}-H_l)/u_l.                     \tag{13}
+\]
+For small $\eps$ these rates are within $O(\eps)$ of two and their intercepts are $O(\eps)$, while every other row has rate near four or more. So at each intersection the other rows lie strictly above the roots, and Lemma~\ref{envelope} gives $h-1$ simple crossings. The plot on the preceding page uses $d=3$ and displays $(H_l+u\lambda_l-2u)/\eps+5u/4$.
+
+\subsection{One more row from dimension nine onward}\label{oneextra}
+
+Enlarge the lattice by adjoining half of a vector with five entries $1$, five entries $-1$ and the rest zero, whose first entry is nonzero. The new coset has squared Euclidean minimum $5/2$. Use (13) with $1\le u_l\le2$. Any fixed bounded range away from zero would do. It keeps the root rates within $O(\eps)$ of two and the root intersections away from zero. The form (12) is determined by the root rates. Perturb them slightly, keeping the strict order of the root intersections, so that a single row of the new coset has the least rate there. This rate $\Lambda$ is near $5/2$.
+
+Extend the phases linearly and add $\pi x_1$ to both. The integral products are unchanged. The new coset has intercept zero and positive limiting product, because $x_1$ is a half-integer there. Its cheapest line meets the first root at $H_1/(\Lambda-\lambda_1)>0$, before the first root intersection for small $\eps$. Choose the first root sign negative. This gives $h$ crossings.
+
+These examples are open in the metric. Strict comparisons on bounded sets of rows persist, and the tail is controlled locally uniformly as in Lemma~\ref{envelope}. In each open set we can impose (2), which fails only on a locally finite union of hyperplanes. The same observation applies to the next two constructions.
+\pg
+\section{An extra crossing in dimension eight}\label{firstexcess}
+
+For dimension eight the previous construction would need a tenth position. Instead take $n=8$ in the following example, which also works for all even $n\ge8$. On $\sum_{i=1}^n x_i=0$, with an extra coordinate $z$, use
+\[
+ M=\big\{(x,z):\ x_1,\ldots,x_n,z\ \text{all in }\Z
+                 \ \text{or all in }\Z+\half\big\}.
+\]
+This is a lattice of rank $n$. Since $n$ is even, it contains half-integral vectors. At $Q_0[x,z]=\sum x_i^2+2z^2$ the least integral rows are the $\binom n2$ roots $e_i-e_j$ and the unit $z$-axis, all of rate two. The other integral rows have rate at least four.
+
+The least half-integral rows, oriented by $z>0$, have $z=1/2$ and $x_i=\epsilon_i/2$ with balanced signs $\sum\epsilon_i=0$. Their common rate is
+\[
+                             L=n/4+1/2>2 .
+\]
+Our aim is to make $n$ of these rows contribute in succession before the integral rows.
+
+\subsection{Selecting the half-integral rows}
+
+Fix the pattern $\sigma_i=(-1)^i$. Group the balanced sign patterns by the largest $j\ge2$ with $\epsilon_j\ne\sigma_j$. Use group 1 for the pattern $\sigma$ itself. In group $j$ take the unique maximizer $\epsilon^j$ of
+\[
+                             \sum_i3^i\sigma_i\epsilon_i ,
+\]
+and write $L_j$ for its value. A mismatch at $i$ costs $2\cdot 3^i$. For $j\ge2$ balance requires a second mismatch at an index with sign opposite to $\sigma_j$. The cheapest such index is $1$ for even $j$ and $2$ for odd $j$. These two flips suffice, so the mismatch sets are
+\[
+                D_j=\{j,1\}\quad(j\ \text{even}),\qquad
+                D_j=\{j,2\}\quad(j\ge3\ \text{odd}).
+\]
+Every group occurs. Each index outweighs all lower ones together, hence $L_n<L_{n-1}<\cdots<L_1$.
+\pg
+\subsection{Successive intersections}
+
+Use small $\delta>0$, followed by sufficiently small $\eta>0$. Choose
+\[
+     1<c_n<c_{n-1}<\cdots<c_2<2,\qquad
+     \beta_n=1,\qquad \beta_{j-1}=\beta_j+\delta c_j(L_{j-1}-L_j).
+\]
+The half-integral group $j$ will have intercept $\beta_j$. Put $G=3(L-2)$ and take $K>1+(\beta_1-\beta_n)/\delta$, independent of $\delta$. Set
+\[
+       \alpha_i=G+(i-1)K\delta\quad(1\le i<n),\qquad
+                       \alpha_0=G+(n-1)K\delta .
+\]
+Use intercepts $\alpha_i+\beta_j$ for roots $e_i-e_j$, $i<j$, and $\alpha_0+\beta_n$ for the axis. They increase with $i$, then decreasing $j$ within each $i$, then the axis.
+
+For each listed integral intercept let $b$ be its excess over $G+1$. Prescribe its rate to be $2-\eta b+\eta b^2$, denoting these numbers by $D_{ij},D_0$. Take
+\[
+          Q[x,z]=-\sum_{i<j}D_{ij}x_ix_j+D_0z^2
+                         -4\delta z\sum_i3^i\sigma_i x_i .
+\]
+This is close to $Q_0$, and realizes those rates. At $\eta=0$ the first rate in group $j$ is $L-\delta L_j$, uniquely at the selected vector. The intersections for $j=n,\ldots,2$ occur at $c_n,\ldots,c_2$. The next, between group 1 and the first root, tends to $G/(L-2)=3$ as $\delta\to0$.
+
+Fix sufficiently small $\delta$. All these choices and strict orders persist for small positive $\eta$. Between successive integral rows with excesses $b$ and $b'$ the intersections are
+\[
+                          \frac1{\eta(1-b-b')}.
+\]
+These times increase strictly and are later than the preceding ones. The remaining rows keep a fixed rate gap within their type: an integral row other than the roots and the axis has rate near four or more, and a half-integral row other than the balanced ones has rate near $L+2$ or more.
+\pg
+\subsection{The phase signs}\label{signs8}
+
+Take signs $s_i,r_j$ and bits $t_i$ of even total, to be chosen below. Use
+\[
+ \begin{aligned}
+ p_T(x,z)&=\pi\Big(z+\sum_i t_ix_i\Big)
+       +\sum_{i=1}^{n-1}s_i e^{-T\alpha_i}\sum_{a\le i}x_a+s_0e^{-T\alpha_0}z,\\
+ q_T(x,z)&=\sum_{j=2}^n r_j e^{-T\beta_j}(x_j-\sigma_jz)+r_1e^{-T\beta_1}z .
+ \end{aligned}
+\]
+The limiting first sine vanishes on integral rows and has unit magnitude on half-integral rows. On the root $e_i-e_j$ the leading deviations of the two phases have indices $i$ and $j$, respectively, and on the axis $0$ and $n$. In half-integral group $j\ge2$ the leading second factor is $-\sigma_jr_j$ times $e^{-T\beta_j}$, and in group 1 its coefficient is $r_1/2$. This realizes the intercepts.
+
+Put $\chi_i=(-1)^{t_i}$. Use $\chi_2=\chi_n=-1$ and all other $\chi_i=1$. The two flips in $D_j$ give, for $2\le j\le n$,
+\[
+                      \sigma_j\prod_{i\in D_j\setminus\{j\}}\chi_i=1.
+\]
+Indeed the product is $\chi_1$ for even $j$ and $\chi_2$ for odd $j$. Set $r_1=1$, $r_j=(-1)^{n-j}\chi_j$ for $j\ge2$ and
+$P=\sin(\pi(1+\sum_i t_i\sigma_i)/2)\in\{\pm1\}$.
+
+The first sine at the selected pattern tends to $P\prod_{i\in D_j}\chi_i$. Thus the leading product signs are $-P(-1)^{n-j}$ for $j\ge2$, followed by $P$ at group 1. On a root the sign is
+\[
+                  -\chi_i\chi_j s_i r_j=-\chi_i s_i(-1)^{n-j}.
+\]
+Choose the $s_i$ to continue alternation, starting at $-P$, then $s_0$ to finish on the axis. All unlisted rows have either the same intercept at higher rate or a fixed gap above the first row of their type and no smaller intercept. The list has $n+\binom n2+1$ rows, so Lemma~\ref{envelope} gives $n+\binom n2=h_n$ simple crossings. All comparisons are strict. As on page~\pageref{oneextra}, the example therefore persists on an open set of metrics, where (2) can be imposed.
+\pg
+\headband{PART III\quad A CONSTANT GAP IN HIGHER DIMENSIONS}
+\section{Two groups of ten coordinates}\label{high}
+
+For $d\ge20$ we construct $h_d+2d-29$ simple crossings. We use (12) with $N=d+1$. Partition the coordinates into
+\[
+       I=1,\ldots,10,\qquad J=11,\ldots,N-10,\qquad K=N-9,\ldots,N .
+\]
+Write $k_l=N-10+l$ for local position $l$ in $K$. Let $M$ be the lattice of vectors with $\sum x_i=0$ whose entries are integers on $J$ and, on each of $I$ and $K$ separately, either all integers or all in $\Z+\half$.
+
+A root $e_i-e_j$ always has $i<j$. Call it central if $i\le N-10$ and $j\ge11$. The others are internal to $I$ or $K$. We omit the following roots from the list of intended minima, retaining them in the lattice and in the rate formula.
+\[
+\begin{array}{@{}ll@{}}
+\toprule
+ \text{Family}&\text{Omitted pairs}\\
+\midrule
+ I &(1,10)\\
+ K\text{ in local labels}& (2,10),(3,4),(5,6),(1,7),(1,8),(8,9)\\
+ \text{Central}&(8,N)\\
+\bottomrule
+\end{array}
+\]
+The six omissions within $K$ give four connected components
+\[
+     P=\{1,7,8,9\},\quad R=\{3,4\},\quad S=\{5,6\},\quad W=\{2,10\}.
+\]
+
+\parttitle{Idea}
+One phase will have a nonzero limiting sine on the vectors that are half-integral on $I$, the other on those that are half-integral on $K$. We call $I$ and $K$ the two \emph{ends} and say that a row is \emph{charged} at an end where it is half-integral. Besides the integral roots we will use one \emph{mixed} row, charged at both ends, and two long lists of rows charged at just one end. The four components $P,R,S,W$, each of even size, control the low rates. Keeping two different sign patterns tied at one intermediate stage will let us choose signs independently later.
+\pg
+\subsection{The initial rates}
+
+For small $\delta>0$, start the central rates at 2. Use $2-\delta$ inside $I$ and $2-2\delta$ inside $K$. Add $8\delta$ to the omitted pair within $I$ and $16\delta$ to each omitted pair within $K$. Put
+\[
+ a=1+\tfrac34(2-\delta)-8\delta/4,\qquad
+ b=1+\tfrac34(2-2\delta)-6\cdot16\delta/4.
+\]
+Then $a>b>1$ for small $\delta$. Let $f,g$ be vectors supported respectively on $I,K$, with entries $\pm1/2$ there and sum one. Require equal signs at 1 and 10 on $I$ and constant signs on each component in $K$. The possible negative sets on $K$ are
+\[
+                        P,\quad R\cup S,\quad R\cup W,\quad S\cup W .
+\]
+We call the first two choices $g^+,g^-$ respectively. The initial minimum rows, up to sign, in the indicated types are
+\[
+\begin{array}{lll}
+ \text{both ends half-integral}& f-g & a+b\\
+ \text{only }I\text{ half-integral, nonzero outside }I
+                   & e_j-f,\ j\ge11 & 1+a\\
+ \text{only }K\text{ half-integral, nonzero outside }K
+                   & e_i-g,\ i\le N-10 & 1+b .
+\end{array}                                                        \tag{14}
+\]
+
+For a single half-integral end and a nonzero entry outside it, the Euclidean minimum $5/2+1$ requires ten halves and one exterior unit. Orient that unit positively. Negating the halves gives a vector of sum one. Equal signs on each omitted internal pair minimize its cost because $Q$ uses the negative product of the entries there. The internal sum of pair products for ten halves of sum one is $(1-5/2)/2=-3/4$. This gives the last two rates in (14).
+
+With both ends half-integral the Euclidean minimum requires twenty halves. The last check is that the sum constraint does not give a cheaper pattern by changing the total of either group.
+\pg
+Let the entries on $I$ sum to $z$, so that those on $K$ sum to $-z$. The change from rate two on all pairs to the two uniform internal rates, before the omission penalties, is
+\[
+                         \tfrac32\delta(z^2-5/2).
+\]
+At $z=0$ the five plus signs in $K$ cannot be a union of even components. This costs at least $8\delta$ against a possible saving of $3\delta/2$. At $|z|\ge2$ the uniform correction alone loses at least $9\delta/2$ against $|z|=1$. This proves the mixed minimum in (14). The other relevant gaps at the Euclidean form are also strict. Integral nonroots have rate at least four, and vectors confined to a single half-integral end have rate at least $5/2$. Uniform comparison of the norms preserves these gaps for small $\delta$.
+
+\subsection{Arguments for the perturbation}
+
+Each root will receive a real number, its \emph{argument}, at which the perturbing functions of the next pages are evaluated. Use $\xi_1=1$, $\xi_i=100+i$ for $2\le i\le N-10$. Take strictly decreasing $r_j\in(.13,.24)$ on $J$. Put $s=.008$ and
+\[
+                   r_{k_l}=s\,a_l,\qquad
+                   (a_l)=(14,13,12,11,10,5,4,3,2,1).
+\]
+All terminating decimals here denote exact rationals. The central root arguments are $\xi_i+r_j$. For the retained roots in $I$ use $\xi_i+v_j$ with the following choices.
+\begin{center}
+\small
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+$j$&2&3&4&5&6\\
+\midrule
+$d$ even &1300&1100&900&700&500\\
+$d$ odd &600.08&400.07&400.06&200.05&200.04\\
+\midrule
+$j$&7&8&9&10\\
+\midrule
+$d$ even &313&213&106.5&0\\
+$d$ odd &.03&.02&.01&0\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The arguments within each list are distinct. For the retained roots in $K$ use $w_l+r_{k_t}$ for $l<t$ with successive gaps of $w$ greater than one. We specify $w$ on the next page.
+\pg
+\subsection{Two equal minima}\label{tietable}
+
+At a retained internal argument $x$ add $\eps L(x)$ to its rate, with
+\[
+             L^I(x)=-\delta x/40+\eta_I x^2,\qquad
+             L^K(x)=-\delta x/160+\eta_K x^2 .
+\]
+Set the corresponding coefficients $L_{ij}$ to zero at omitted internal pairs. Choose $\eta_I,\eta_K>0$ small enough that the negative reciprocals of the secant slopes lie in $(39,41)/\delta$ and $(159,161)/\delta$, respectively. Define
+\[
+ \begin{aligned}
+  C_A(f)&=-\sum_{i\in I} f_i\xi_i-\sum_{i<j\text{ in }I} f_i f_j L^I_{ij},\\
+  C_B(g)&=-\sum_{j\in K} g_jr_j-\sum_{i<j\text{ in }K} g_i g_j L^K_{ij}.
+ \end{aligned}                                                      \tag{15}
+\]
+The linear terms come from the central perturbation (18) below. The unique best $f$ has negative set $\{1,2,3,10\}$. Indeed including both endpoints makes the least sum of four negative-position arguments $1+102+103+110=316$, while excluding both gives at least 414. In the first term the winning margin is at least one. Take $\delta$ and then $\eta_I$ small enough to retain a margin above $1/2$.
+
+In $K$ put $w_1=1$ and
+\[
+           w_{l+1}-w_l=(160s/\delta)D_l^*,\qquad
+              D_l^*=1\ (l\ne2),\qquad D_2^*=t\in[36,38].
+\]
+With $\eta_K=0$ and $m_l=2g_{k_l}$, the limit of $8C_B(g)/s$ as $\delta\to0$, up to a common additive term, is
+\[
+                   -4\sum_l m_l a_l+
+                    \sum_{l=1}^9 D_l^*
+                      \left(\sum_{j>l}m_j\right)^2.                 \tag{16}
+\]
+Omitted pairs have product $1/4$ for every candidate, so restoring them does not affect differences. Each gap contributes the pair products strictly beyond its index, giving the displayed square after dropping common terms. The $r_j$ contributions inside $L^K$ tend to zero.
+\pg
+The four possibilities give this table. The middle column lists the squares in (16) before multiplication by $D_l^*$.
+\begin{center}
+\small
+\begin{tabular}{@{}lrcr@{}}
+\toprule
+Negative set & $\sum m_l a_l$ & Nine squares & (16) at $t=37$\\
+\midrule
+$P$ &29& $9,4,1,0,1,4,1,0,1$ &49\\
+$R\cup S$ &$-1$& $1,0,1,4,9,16,9,4,1$ &49\\
+$R\cup W$ &1& $1,4,9,16,9,4,1,0,1$ &185\\
+$S\cup W$ &17& $1,4,1,0,1,4,1,0,1$ &89\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The first two values cross with difference of slope four. The others lie at least 36 above either on the entire interval. Choose $\delta$ small and then $\eta_K$ small and positive, keeping the endpoint sign change and a gap above 30 in the scaled comparison. These choices are uniform by compactness, first in (16) and then for the finite arguments with $\delta$ fixed. Keep also the secant bounds. At an intermediate $t$ we have
+\[
+ C_B(g^+)=C_B(g^-)=C_B,\qquad C_B(g)>C_B+.03
+                       \quad\text{for the other two choices}.
+\]
+Denote the winning value on the first end by $C_A$.
+
+\subsection{An adjustable convex function}\label{hinges}
+
+At every index of
+\[
+                  \mathcal B=\{1,\ldots,N-10\}\setminus\{8,10\}
+\]
+prescribe either $g^+$ or $g^-$, independently. We now construct a strictly convex function $H(x)$ that makes the prescribed choice cheaper at that index. This $H$ is used only in Part III. It is unrelated to the height of Part I. Write
+\[
+ A(r)=\sum_{i\in I} f_i H(\xi_i+r),\qquad
+ B(x)=\min_{g=g^\pm}\sum_{j\in K}g_j H(x+r_j).
+\]
+We need $A$ to be a decreasing quadratic on the whole interval of the arguments $r_j$, while $B$ takes the values of another prescribed quadratic at the points $\xi_i$.
+\pg
+More precisely, require $B(\xi_{10})>0$ and
+\[
+ \begin{aligned}
+ A(r)&=r^2-M_0r+C,\quad M_0>30,\qquad .008\le r\le .24,\\
+ B(\xi_i)&=-200-10(\xi_i-1)+\frac{(\xi_i-1)^2}{4(N+101)}
+                                \qquad (i\in\mathcal B).
+ \end{aligned}                                                    \tag{17}
+\]
+The minimum in the second line must be unique at the prescribed sign.
+
+Start with $H(x)=x^2$ and add positive multiples of the functions $(x-\xi_i-\theta)_+$, which we call \emph{cuts}, for the two values of $\theta$ below. At index $i$ a unit multiple of each cut changes the two sums $\sum_{j\in K}g^\pm_jH(\xi_i+r_j)$ by the following amounts.
+\begin{center}
+\begin{tabular}{@{}lrr@{}}
+\toprule
+ $\theta$ & $g^+$ & $g^-$\\
+\midrule
+ $.108$ & $-.002$ & $.002$\\
+ $.040$ & $.068$ & $-.004$\\
+\bottomrule
+\end{tabular}
+\end{center}
+At the second cut the nonzero values of $(r_j-\theta)_+$ are $.072,.064,.056,.048,.040$. Each cut leaves earlier positions unchanged, and contributes positively in both sums at every later one. Indeed the gaps in $\xi$ exceed $.24$, all are at least one, and $\sum g^\pm r$ equals $.116,-.004$ respectively. The original quadratic also gives two positive sums since $\sum |g_j| r_j^2<.06$.
+
+Proceed in increasing order up to 9, skipping 8. At each prescribed position choose a positive multiple of the appropriate cut to attain (17) exactly. The other sum increases. At 9 we may increase both coefficients arbitrarily in a positive ratio that keeps the chosen sum fixed. The other sum increases since the column sums across the two choices at each cut are nonnegative and the second cut has strictly positive total.
+
+Write $a_{i,\theta}$ for the coefficients used. Since $f_9=1/2$, arrange that
+\[
+                   a_{10,\theta}=2\sum_{i\le9} f_i a_{i,\theta}\ge0
+\]
+for each cut and use these coefficients at 10. In $A$ the changes of slope at the two cuts now cancel exactly, since $f_{10}=-1/2$.
+\pg
+Add a sufficiently large positive multiple of $(x-109.5)_+$. We have $\xi_9+.24<109.5<\xi_{10}$. This brings both weighted sums at 10 above zero and makes the slope of $A(r)-r^2$ as negative as desired. Finally continue the two-cut construction at all prescribed positions from 11 onward. These no longer affect $A$. This proves (17). The presence of the original quadratic makes $H$ strictly convex and strictly increasing on the positive axis.
+
+\subsection{The final rates}
+
+On each central root, including the omitted one, add to the rate
+\[
+                   \eps[-(\xi_i+r_j)+\rho H(\xi_i+r_j)] .           \tag{18}
+\]
+Add also $\eps/100$ at the omitted central pair $(8,N)$. Take $\eps>0$ sufficiently small after all preceding choices, then $\rho>0$ sufficiently small. Set
+\[
+                    a'=a+\eps C_A,\qquad b'=b+\eps C_B .
+\]
+The winning rates from (14) are as follows, using brackets for indicators.
+\[
+\begin{aligned}
+ Q[f-g^+]&=a'+b'+\eps/400+\eps\rho\sum_{j\in K}g^+_j A(r_j),\\
+ Q[e_j-f]&=1+a'+\eps[-r_j+\rho A(r_j)]+(\eps/200)[j=N],\\
+ \min_g Q[e_i-g]&=1+b'+\eps[-\xi_i+\rho B(\xi_i)]
+                                      +(\eps/200)[i=8].
+\end{aligned}                                                     \tag{19}
+\]
+Indeed the cross terms in (12) use the unit sums of $f,g$. At the special pair $f_8=g_N^\pm=1/2$. A different pattern could save at most $\eps/100$ there. Thus the margins from (15)--(16) exclude all discarded patterns for small $\rho$.
+
+In the first line $g^+$ wins strictly over $g^-$, since
+$\sum_j(g^+-g^-)_jr_j=.12$, the quadratic contribution to the difference is less than $.12$ in magnitude and $M_0>30$. In the last line (17) selects our prescribed pattern at every $i\in\mathcal B$.
+\pg
+\section{Ordering the crossings}\label{joins}
+
+Define
+\[
+ \begin{aligned}
+ u_1&=\frac1{1+\rho(M_0/2+5)},&
+ u_2&=\frac1{1+4\rho},\\
+ \beta_0&=(b'-1)u_2,& \alpha_0&=\beta_0+(a'-b')u_1.
+ \end{aligned}
+\]
+Use the increasing $\alpha_i$ and decreasing $\beta_j$ given by
+\[
+ \begin{array}{ll}
+  \alpha_i=\alpha_0+\eps\xi_i & (i\le N-10),\\
+  \alpha_{k_l}=100+\eps w_l & (l<10),\\
+  \beta_j=\beta_0+\eps r_j & (j\ge11),\\
+  \beta_j=20+\eps v_j & (2\le j\le10).
+ \end{array}
+\]
+On a vector with first and last nonzero entries at $i,j$, include $\alpha_i$ in its intercept when integral on $I$, and $\beta_j$ when integral on $K$. We realize these orders by phases on page~\pageref{signshigh}.
+
+\begin{center}
+\small
+\begin{tabular}{@{}lll@{}}
+\toprule
+Rows & Order & Intercept\\
+\midrule
+$f-g^+$ & single & $0$\\
+$A_j=e_j-f$ & $N-1,\ldots,11$ & $\beta_j$\\
+$B_i=e_i-g$ & increasing $i\in\mathcal B$ & $\alpha_i$\\
+Central roots & increasing $i$, then decreasing $j$ & $\alpha_i+\beta_j$\\
+Roots in $I$ & increasing internal argument & $\alpha_i+\beta_j$\\
+Roots in $K$ & increasing internal argument & $\alpha_i+\beta_j$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Only retained roots appear. For the $B_i$ use the prescribed signs. The intercepts increase strictly and the rates decrease strictly, by (14) and the perturbations. In particular the separation $a-b>0$ is fixed before choosing $\eps$. The rows $A_j$ and $B_i$ are named after the functions $A$ and $B$ that enter their rates in (19). Within the three middle lists $A_j,B_i$ and the central roots, the successive intersections occur at $u=1/(1-\rho\sigma)$, with $\sigma$ a secant slope of $A$, of the second quadratic in (17), or of $H$, respectively.
+\pg
+\subsection{The five joins}
+
+A \emph{join} is the intersection between the last row of one list in the table and the first row of the next. There are five. The three families of secant slopes increase strictly within their lists and lie respectively in
+\[
+                   (-M_0,-M_0+1),\qquad(-10,-9),\qquad(0,\infty).
+\]
+Take $\rho$ small enough that all central intersections occur before 2.
+
+\steps{1}{From the mixed row to the first $A_j$, the time tends as $\rho\to0$ with $\eps$ fixed to
+\[
+                \frac{b'-1+\eps r_{N-1}}
+                     {b'-1+\eps r_{N-1}+\eps/400}<1 .
+\]
+Hence it precedes the $A_j$ intersections for small $\rho$.}
+
+\steps{2}{At the two joins from $A$ to $B$ and $B$ to the central roots, the times are respectively
+\[
+ \begin{aligned}
+             &1-\rho(M_0/2+5+O(\eps))+O(\rho^2),\\
+             &1-\rho(4+O(\eps))+O(\rho^2).
+ \end{aligned}
+\]
+To see this, divide the intercept jump by the rate drop. At $\rho=0$ the two agree by (19) and (18). At $\eps=0$ the quotients are exactly $u_1,u_2$. The denominators tend to $a-b$ and $b-1$, both positive. Taylor expansion gives the claim with $\delta,H$ fixed. Both coefficients sit strictly between those for their neighboring lists.}
+
+\steps{3}{At the last two joins, from central roots to $I$ and then to $K$, the times tend to
+\[
+                \frac{20-(b-1)}{\delta},\qquad
+                \frac{80+b-a}{\delta}
+\]
+as $\eps,\rho\to0$, by the intercept jumps and uniform rate drops. Within the two internal lists intersections increase strictly by convexity of $L^I,L^K$. They occur in $(39,41)/\delta$ and $(159,161)/\delta$. Thus the joins are in the required places.}
+
+\smallskip\noindent All five comparisons are strict after making the successive choices of parameters.
+\pg
+\subsection{Unlisted rows}\label{omit}
+
+It remains to check that no unlisted row lies on or below the listed lines at the intersections. Every such time in the $u$ coordinate is bounded away from zero. In fact by the preceding calculations they all lie between $1/2$ and $162/\delta$ for sufficiently small $\eps$ and $\rho$.
+
+\parttitle{Rows above the least rate of their type}
+The fixed gaps from (14) dominate any intercept saving of order $O(\eps)$ in those types. More explicitly, integral nonroots have intercept at least $\alpha_1+\beta_N$ and a fixed rate gap above the first central root. Both-end half-integral rows have intercept zero. Among rows with one half-integral end and a nonzero entry outside, the smallest possible intercepts are $\beta_N$ and $\alpha_1$ in the respective types. Compare with a retained member of the same type. For a single half-integral end with no exterior entry the intercept is at least 20, and the rate is close to $5/2$ or larger. A central root beats it. These comparisons apply uniformly by equivalence of the perturbed norms with the original one.
+
+\parttitle{Omitted or competing patterns}
+The omitted internal roots have fixed rate gaps over retained roots in their group. A losing pattern in (19) at fixed endpoints has the same intercept and strictly higher rate than the winner. For the unlisted rows $A_N$, $B_8$ and $B_{10}$ it suffices to bound the least rate over the patterns, given by (19). This is done next.
+
+\parttitle{The special pair}
+The omitted central root costs an extra $\eps/100$. Each of $A_N$ and $B_8$ costs an extra $\eps/200$. Each loses against a retained line of their type near $u=1$. After division by $\eps$ the other differences are $c(1-u)+O(\rho u)$ for fixed $c$. All times below 1 in the list approach 1 in the successive parameter limits. For $u\ge1$ compare with the largest argument in the corresponding retained list. The term in $1-u$ is then nonnegative in the difference between the omitted line and the retained one.
+
+Finally $B_{10}$ has $B(\xi_{10})>0$. Compare with index 9 at $u\le1$ and 11 at $u\ge1$, using their strictly negative values in (17). Index 11 exists even when $N=21$.
+\pg
+\section{Realizing all signs at once}\label{signshigh}
+
+Use limiting phases $\kappa\pi x_1$ and $\pi x_{k_1}$, where $\kappa$ is a sign. Add deviations given on $e_i-e_{i+1}$ by
+\[
+                 s_i e^{-T\alpha_i},\qquad t_{i+1}e^{-T\beta_{i+1}},
+                   \qquad 1\le i<N ,
+\]
+and extend linearly. Here $s_i,t_j$ are signs. Put $\chi_i=-1$ for $i=1,k_1$ and $+1$ elsewhere, and set
+\[
+                         S_i=\chi_i s_i,\qquad T'_j=\chi_j t_j.
+\]
+The expansion of $x$ on the indicated basis uses its successive partial sums. The first nonzero one is $x_i$ at the first occupied index $i$, the last is $-x_j$ just before the last occupied index $j$. Thus the leading deviations have coefficients $s_i x_i$ and $-t_j x_j$, respectively. When a limiting sine has unit magnitude the corresponding deviation does not affect the leading term. This proves the stated intercept rule.
+
+\subsection{The central signs}
+
+On an integral root $e_i-e_j$ the product sign is $S_iT'_j$. Take
+\[
+                              T'_j=(-1)^{N-j}\quad(j\ge11)
+\]
+and choose $S_i$ successively to alternate on the central roots, beginning positive. For each $i\le10$ the central roots $e_i-e_j$ are listed from $j=N$ down to $j=11$, except that for $i=8$ the list starts at $j=N-1$. Hence on $I$, up to a common sign,
+\[
+           S_i=\begin{cases}
+             (-1)^{i+[i\ge8]} & \text{if $d$ is even},\\
+             (-1)^{[i\ge8]} & \text{if $d$ is odd}.
+           \end{cases}                                              \tag{20}
+\]
+At $i=8$ the list starts at $j=N-1$, where $T'_j=-1$, and is one root shorter. The first fact changes the sign needed at $i=8$, the second the signs for $i\ge9$. We have yet to use $T'_2,\ldots,T'_{10}$ and the row signs within $K$.
+\pg
+\subsection{An internal list of 44 roots}\label{inside}
+
+On this page and the next, the row and the column of a root $e_i-e_j$ are its indices $i$ and $j$. Use the following $T'_j$ up to one common sign, chosen to continue alternation from the last central root.
+\begin{center}
+\begin{tabular}{@{}lrrrrrrrrr@{}}
+\toprule
+ $j$&2&3&4&5&6&7&8&9&10\\
+\midrule
+ $d$ even& $+$&$+$&$-$&$-$&$+$&$+$&$+$&$-$&$+$\\
+ $d$ odd& $-$&$-$&$+$&$+$&$-$&$+$&$-$&$+$&$-$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Here is a check of the order and signs. For even $d$ the table gives consecutive groups in increasing order of $\xi_i+v_j$; odd $d$ follows on the next page. A range of rows is read in increasing order. The last column gives the first sign using (20) as displayed and the upper sign row above.
+\begin{center}
+\small
+\begin{tabular}{@{}rrlrr@{}}
+\toprule
+Column $j$ & Rows $i$ & Argument range & Count & Start\\
+\midrule
+10 & $2$--$7$ & $102$--$107$ &6&$+$\\
+9 & $1$ & $107.5$ &1&$+$\\
+10 & $8,9$ & $108$--$109$ &2&$-$\\
+9 & $2$--$7$ & $208.5$--$213.5$ &6&$-$\\
+8 & $1$ & $214$ &1&$-$\\
+9 & $8$ & $214.5$ &1&$+$\\
+7 & $1$ & $314$ &1&$-$\\
+8 & $2$--$7$ & $315$--$320$ &6&$+$\\
+7 & $2$--$6$ & $415$--$419$ &5&$+$\\
+6 & $1$--$5$ & $501$--$605$ &5&$-$\\
+5 & $1$--$4$ & $701$--$804$ &4&$+$\\
+4 & $1$--$3$ & $901$--$1003$ &3&$+$\\
+3 & $1,2$ & $1101$--$1202$ &2&$-$\\
+2 & $1$ & $1301$ &1&$-$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Each group alternates internally. The start changes exactly when the previous group has odd length.
+\pg
+For odd $d$, take the following four blocks of columns in order. Within a block sort by increasing row, then decreasing column. Omit $(1,10)$ as before. The second row below records the lengths in the successive nonempty rows of each block.
+\begin{center}
+\small
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+Columns & $10,9,8,7$ & $6,5$ & $4,3$ & $2$\\
+\midrule
+Lengths & $3,4,4,4,4,4,3,2,1$ & $2,2,2,2,1$ & $2,2,1$ & $1$\\
+First sign & $+$ & $-$ & $+$ & $-$\\
+\bottomrule
+\end{tabular}
+\end{center}
+The order follows from the gaps in $v_j$. The products in each row alternate by the sign table. The first block starts with column 9 in row 1 and column 10 in the other rows. Its initial signs by row are $+,-,-,-,-,-,-,+,+$, alternating across the joins as required. In the last three blocks the starts are constant within each block. Each block has odd length.
+
+The internal list for $K$ is simpler. In every row the retained columns step by odd amounts, so the prescribed $T'_j$ alternate. The free $S_i$ there continue alternation from $I$ and across all these rows.
+
+\subsection{The charged rows}
+
+In the order of the list, their leading signs are
+\[
+ \begin{array}{ll}
+ f-g^+&-\kappa,\\
+ A_j&-\kappa T'_j,\\
+ B_i&-S_i\sgn(g_{k_1}).
+ \end{array}
+\]
+Indeed $f_1=g^+_{k_1}=-1/2$. In $A_j$ the first limiting angle uses $-f_1$ and the exponentially small factor uses the last entry 1. In $B_i$ the second limiting angle uses $-g_{k_1}$. The choice of $g$ in (17) therefore supplies either sign independently.
+
+Start at the first central root and work backwards, prescribing the $B_i$ signs. Choose $\kappa$ to join the $A_j$ list to them. The $A_j$ signs alternate, beginning with $\kappa$ at $j=N-1$, opposite the mixed sign. These prescriptions depend only on the row order, so we can make them before constructing $H$.
+\pg
+\section{Counting the meetings}\label{last}
+
+For each fixed dimension the choices in Part III can now be made in order. First fix the lists of arguments and the sign prescriptions that depend only on their order. Choose $\delta$ small and make the internal rate choices of page~\pageref{tietable}, including the equality between the two patterns. Choose the convex function of page~\pageref{hinges}. Then take $\eps$ and finally $\rho$ sufficiently small and positive. All rates are now fixed.
+
+The consecutive comparisons on page~\pageref{joins} and the exclusions on page~\pageref{omit} put the complete alternating list on the lower envelope. Lemma~\ref{envelope} applies. The count is
+\begin{center}
+\begin{tabular}{@{}lr@{}}
+\toprule
+Type & Number of rows\\
+\midrule
+Mixed & $1$\\
+Charged at $I$ only, $A_j$ & $d-10$\\
+Charged at $K$ only, $B_i$ & $d-11$\\
+Integral roots & $h_d-8$\\
+\midrule
+All listed rows & $h_d+2d-28$\\
+Successive intersections & $h_d+2d-29$\\
+\bottomrule
+\end{tabular}
+\end{center}
+At this final stage all needed inequalities are strict. The intermediate tie was followed by a strict choice in each use of its two patterns. Thus the simple crossings persist on an open set of metrics, and (2) can be imposed as before. Together with Parts I and II this proves Theorem~\ref{main}.
+
+\subsection{Scope of the result}
+
+Theorem~\ref{main} gives the exact count $h-1$ through dimension seven, shows that this count first fails in dimension eight, and yields the estimate
+\[
+                        \meet_d=\tfrac12 d^2+\tfrac52 d+O(1).
+\]
+It leaves the constant term open. In dimension eight the bounds are $36\le\meet_8\le44$. The upper bound for $d\ge8$ uses Proposition~\ref{local} twice, once on each side. It does not measure how the two resulting configurations constrain one another. The constructions use independently adjustable frequencies on roots, but the rates on the remaining cosets are forced. Both restrictions matter in looking for an exact count.
+
+All readings here are exact and the times are arbitrary within a late ray. Choosing a small list adapted to a given metric, or requiring the times to be close together, leads to different problems.
+\pg
+\section{The accompanying program and sources}\label{sources}
+
+\subt{What the program checks}
+No proof in this paper uses a computer. The program \file{verify/check_late.py} in the package rebuilds four of the examples with exact rational arithmetic from the Python standard library: that of Section~\ref{firstexcess} with $n=8$, and that of Sections~\ref{high} to~\ref{last} in dimensions 20, 21 and 30. In dimension eight it confirms the selected row of each group among all 70 balanced patterns. In the three high dimensions it compares the rates (19) with the quadratic form and tests the omitted rows named in the text. In every case it checks that the listed rows have increasing intercepts, decreasing rates, alternating leading signs and strictly increasing intersections. It finds 36, 221, 244 and 496 intersections.
+
+The program does not enumerate the other rows of the lattice and does not test condition (2). Those steps rest on the estimates in the text. The parameters are very small: $\delta=10^{-8}$ and $\eta=10^{-5}$ in dimension eight, and $\delta=10^{-7}$, $\eps=10^{-5d-30}$, $\rho=\eps^3$ in the high dimensions. The file \file{VERIFY.md} gives the command and the expected output. The interactive guide \file{Late_crossings.html} draws the lower envelopes of the examples in dimensions three and eight.
+
+\subt{Related settings}
+Recovering a point of a manifold from spectral data at that point is a related inverse problem \cite{wyman}. Here the torus is known, the data are finitely many values of the heat kernel and its time derivatives, and the unknown is the displacement between two points.
+
+\subt{Disclosure}
+The author used AI assistance in research, proof development, programming, writing and testing. Review was internal and AI-assisted. There is no independent human referee report.
+
+\begingroup\small
+\phantomsection\addcontentsline{toc}{section}{References}
+\begin{thebibliography}{9}
+\raggedright
+\bibitem{splag} J.~H.~Conway and N.~J.~A.~Sloane. \emph{Sphere Packings, Lattices and Groups}, third edition. Grundlehren der mathematischen Wissenschaften, Vol.~290. Springer, New York, 1999. \href{https://doi.org/10.1007/978-1-4757-6568-7}{doi:10.1007/978-1-4757-6568-7}. Chapter~4 describes the root lattices and their minimal vectors.
+\bibitem{karlin} S.~Karlin and W.~J.~Studden. \emph{Tchebycheff Systems: With Applications in Analysis and Statistics}. Pure and Applied Mathematics, Vol.~XV. Interscience Publishers, New York, 1966.
+\bibitem{wyman} E.~L.~Wyman and Y.~Xi. \emph{Can you hear your location on a manifold?} Preprint (2023). \href{https://arxiv.org/abs/2304.04659}{arXiv:2304.04659}.
+\end{thebibliography}
+\endgroup
+\end{document}
