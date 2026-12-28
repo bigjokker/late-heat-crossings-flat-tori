@@ -1,5 +1,7 @@
 # Late heat crossings on flat tori
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25701132.svg)](https://doi.org/10.5281/zenodo.25701132)
+
 **bigjokker · Version 1.0.0 · 27 December 2026**
 
 [Read the paper](paper.pdf) · [Verify](VERIFY.md) · [Interactive guide](Late_crossings.html) · [TeX source](paper.tex) · [Licenses](LICENSE.md)
